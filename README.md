@@ -56,3 +56,28 @@ npm run test:snake
 ```
 
 > 说明：页面在加载时挂载了一个仅用于测试的只读钩子 `window.__snake__`（暴露内部状态与单步函数），正常游玩不受任何影响。
+
+---
+
+## 🗂️ 工作区布局（多独立工程共仓）
+
+本工作区为**多个互不相关的工程与数据混居**，已按边界归类，单 git 仓统一管理（`.gitignore` 排除大数据与产物）：
+
+```
+hebaoCoder/
+├── src/                  # calc-tool 前端工程（纯 ESM）
+│   ├── calc/fib/isPalindrome/stringStats.mjs   # 核心算法工具函数
+│   └── products/         # 玩具子模块：kanban / queue / shop
+├── test/                 # calc-tool 单元测试（node --test）
+├── snake-game/           # 贪吃蛇（单文件 HTML，独立玩具）
+├── pelican-bike/         # 骑车鹈鹕 SVG 渲染（独立玩具）
+├── md-notes/             # Markdown 笔记前端应用（独立玩具）
+├── test-e2e/             # Playwright 端到端测试（覆盖 snake/pelican）
+├── backend_handoff/      # 电力市场报价场景生成推理包（独立 Python 工程）
+├── input_data_20261111_root/  # 模型输入数据（zip 解压副本，不入库）
+├── input_data_20261111(1).zip # 数据压缩包（同上，二选一保留，未删）
+├── archive/              # 历史产物归档：artifacts / audit_reports / survey 快照
+└── .hebao/               # hebao 工具运行时元数据与配置
+```
+
+> **工程边界说明**：`src/` 与 `test/` 同属 calc-tool 工程（`package.json` name=calc-tool）；`snake-game`、`pelican-bike`、`md-notes`、`test-e2e` 为纯前端玩具组（相互独立但 e2e 引用页面，故未拆开）；`backend_handoff` 为独立 Python 推理包，与前端零依赖。`input_data` 两份（zip 73MB + 解压 281MB）为同一数据互为副本，当前按约定保留未删。
