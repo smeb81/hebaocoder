@@ -1,0 +1,181 @@
+{
+  "package": "backend_handoff",
+  "model_source": "scenario generation bidding simulation/outputs/baseline",
+  "reference_date": "2026-10-09",
+  "frozen_by": "outputs/baseline (schema5, forest + legacy prior)",
+  "acceptance": "run_check.py：bid/boundary/scenario_manifest 数值偏差 <= 1.5e-12",
+  "n_files": 34,
+  "total_bytes": 125082403,
+  "files": [
+    {
+      "path": "expected/bid_scenarios.csv",
+      "bytes": 2082505,
+      "sha256": "4fac2be4586250b1e493c462b76aae0c7014996934bb8b09e4586f94aea13681"
+    },
+    {
+      "path": "expected/boundary_scenarios.csv",
+      "bytes": 66105,
+      "sha256": "d50a96630c4af9c4c465cf8b7c48e35ba5a9cf5184a5a46e697ba1c4bb540663"
+    },
+    {
+      "path": "expected/scenario_manifest.csv",
+      "bytes": 5738,
+      "sha256": "f3e33de3eaccdad576ee2c7870ab79a3bd80e508c15dd69e2173ef4064256839"
+    },
+    {
+      "path": "expected/SHA256SUMS.txt",
+      "bytes": 264,
+      "sha256": "834f097d86ea4f28cff69281fd36199fbe10abc992b59cdacf0dfb869559c8e2"
+    },
+    {
+      "path": "inputs/forecast_20261009.csv",
+      "bytes": 1138,
+      "sha256": "c34e8f1deb05ec323b53a32f9d00ad0a3bbe65e4757cd7400e4f95e31c54280a"
+    },
+    {
+      "path": "model/effective_config.json",
+      "bytes": 1086,
+      "sha256": "85078c0666508217772f941e6d283d81f106210fe35d505e0781ce13e0e2aa97"
+    },
+    {
+      "path": "model/models/metrics.json",
+      "bytes": 1371224,
+      "sha256": "de2383c8b86241b46f3da6a5b3852ae3541c787c51e468675e2369294ca86a47"
+    },
+    {
+      "path": "model/models/model_bundle.joblib",
+      "bytes": 106239584,
+      "sha256": "ab833d4458ef599a77b7cf7e7f2a8389f6dc9f622877206b63fdddb90c84af5b"
+    },
+    {
+      "path": "model/prepared/audit.json",
+      "bytes": 22526,
+      "sha256": "b17cc5715c0ba083ec9fc0b3bd7cfbc88046623b4ad331688de2270877894970"
+    },
+    {
+      "path": "model/prepared/bid_summary.csv",
+      "bytes": 4093287,
+      "sha256": "f68c3810b1c45586ed831f0f2ed479e342388c192074e89f0c6a652ac91048b8"
+    },
+    {
+      "path": "model/prepared/bid_version_audit.csv",
+      "bytes": 328950,
+      "sha256": "0b149933fb2232180b6ab7211624aa46b14ece6b2617343b2401facd54c25a95"
+    },
+    {
+      "path": "model/prepared/boundary_hourly.csv",
+      "bytes": 1661456,
+      "sha256": "925eac977c3d99878d3e9b50dbcc788e58f41c507722a25c715b7866629b5cfb"
+    },
+    {
+      "path": "model/prepared/daily_summary.csv",
+      "bytes": 37821,
+      "sha256": "2a4aa933e957ea78872756a415aac069e2303cc60eeb9fc0167e807dad2f821d"
+    },
+    {
+      "path": "model/prepared/excluded_boundary_days.csv",
+      "bytes": 809,
+      "sha256": "35102f02280eff12a6ef31e1f063bee407023f88a532bf12a3399885d6c580e3"
+    },
+    {
+      "path": "model/prepared/monthly_coverage.csv",
+      "bytes": 899,
+      "sha256": "6ea4f0dc79c451245e1646ac21cd1190aff379bee2f24420ae6fef96d9b7627f"
+    },
+    {
+      "path": "model/prepared/prepared_arrays.npz",
+      "bytes": 4187289,
+      "sha256": "23d0797a7ba42aa2cb203609dfa9779b844821c80553467b6caf0f788ca40785"
+    },
+    {
+      "path": "model/prepared/quote_history.csv",
+      "bytes": 4175338,
+      "sha256": "88a0b1c6c318df9145d27aa955aa8b276d57fe69116733550e3322a110da8886"
+    },
+    {
+      "path": "model/prepared/reference_day_ahead.csv",
+      "bytes": 1138,
+      "sha256": "c34e8f1deb05ec323b53a32f9d00ad0a3bbe65e4757cd7400e4f95e31c54280a"
+    },
+    {
+      "path": "model/prepared/rejected_bids.csv",
+      "bytes": 142,
+      "sha256": "14c202ca42aa45ef7cc3d27a6356c4cad9c1ae792659cb8c60969fbd40786965"
+    },
+    {
+      "path": "model/prepared/source_boundary_bias.csv",
+      "bytes": 20156,
+      "sha256": "cdeaf2c6c744842b2530c5fa87c65a8a78eabdce6aa0210f80ac47aaa722b269"
+    },
+    {
+      "path": "model/prepared/source_fingerprints.json",
+      "bytes": 455,
+      "sha256": "828852c0e0cd40d16acccba0c44e3226658ec6bfba49af39bb245499e4c93b46"
+    },
+    {
+      "path": "model/prepared/unit_registry.csv",
+      "bytes": 8787,
+      "sha256": "7e7c8d1764fd5ae1131b604214ffe78bd3df6549c23fba6092d856e2fdc09c82"
+    },
+    {
+      "path": "program/adaptive_calibration_data.py",
+      "bytes": 20321,
+      "sha256": "b97ce6a81f3d82e6f42d8fb142da0562a7181c191d23fa6a23b3036eedacfdba"
+    },
+    {
+      "path": "program/adaptive_prior.py",
+      "bytes": 41918,
+      "sha256": "71704518d14cbd36a1170b309c62b7c6d960ac6ea9fc81e9337fb7b762dd1a9b"
+    },
+    {
+      "path": "program/analyze.py",
+      "bytes": 244122,
+      "sha256": "22d81a372d05d8deeb8f35ec00c00c381fa38610893febf328cdfd8b52c42b45"
+    },
+    {
+      "path": "program/analyze_adaptive_revision.py",
+      "bytes": 83102,
+      "sha256": "c8f3dc4eac51f2392afc6a8333ffbbfe531fc5891b9933461a506c97f6b3c2ff"
+    },
+    {
+      "path": "program/generate.py",
+      "bytes": 68680,
+      "sha256": "230cdccbfaa28fff7c8ef11e452e06dda20b0503e8bb484954bc0909c63f84ee"
+    },
+    {
+      "path": "program/modeling.py",
+      "bytes": 173911,
+      "sha256": "87624c8704373683fca119feb888ec869ef7b25f26488becbfdd8f498954d546"
+    },
+    {
+      "path": "program/preprocess.py",
+      "bytes": 43631,
+      "sha256": "36346a6fbe1f115c862892fdba24324ef689c7478177285ed071dd8af877612c"
+    },
+    {
+      "path": "program/refine_adaptive_prior.py",
+      "bytes": 33690,
+      "sha256": "cc0e06af12e61da844161a6a6f0ea701095829e4e3ef29a9996ecd18359fa67e"
+    },
+    {
+      "path": "program/run_pipeline.py",
+      "bytes": 50330,
+      "sha256": "6041936e3afc69273e295314ad1764007dd068e510a830adbd66e00e7a1791fa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11252,
+      "sha256": "673c208c7709dcd3c7fa1d27ee426133f871b9a7df570f4485a1cbce7d2ec1ef"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 536,
+      "sha256": "2426f9a34e1209df9bfdee8afad201a91c9a957688037548dc88f447c33839b1"
+    },
+    {
+      "path": "run_check.py",
+      "bytes": 4213,
+      "sha256": "8945a3c996bb7b726a8f8ce759d661862f12fd3ace3bf8cf2843be9184687363"
+    }
+  ]
+}

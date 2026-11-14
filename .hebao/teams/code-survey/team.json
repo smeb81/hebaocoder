@@ -1,0 +1,40 @@
+{
+  "name": "code-survey",
+  "createdAt": 1794578232985,
+  "lead": {
+    "conversationId": "cbd2b653-01c6-4a5a-8b26-0fcdb1d508c9",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794578232985
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794578280022
+    },
+    {
+      "name": "reviewer-pelican-snake",
+      "role": "teammate",
+      "joinedAt": 1794578280668
+    },
+    {
+      "name": "reviewer-mdnotes",
+      "role": "teammate",
+      "joinedAt": 1794578281372
+    },
+    {
+      "name": "reviewer-src",
+      "role": "teammate",
+      "joinedAt": 1794578282525
+    },
+    {
+      "name": "reviewer-backend",
+      "role": "teammate",
+      "joinedAt": 1794578284559
+    }
+  ]
+}

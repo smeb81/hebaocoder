@@ -1,0 +1,12 @@
+{
+  "name": "calc-tool",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:snake": "node test-e2e/snake.e2e.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

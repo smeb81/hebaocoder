@@ -1,0 +1,15 @@
+{
+  "name": "quality-sweep",
+  "createdAt": 1794639063045,
+  "lead": {
+    "conversationId": "b8677bfe-4132-49f4-a962-ecf76cfa25a6",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794639063045
+    }
+  ]
+}

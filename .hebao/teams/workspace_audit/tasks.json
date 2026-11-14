@@ -1,0 +1,51 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwfvlebg_1",
+      "title": "全工作区架构测绘",
+      "description": "对 D:\\code\\hebaoCoder 做只读测绘：目录职责、各子项目入口/依赖/运行方式（package.json scripts）、数据流向（backend_handoff 管线：inputs→program→outputs）。产出架构地图，关键文件给路径+行号。交付：架构地图文档（存工作区 audit_out/scout_map.md，若目录不存在则创建）。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794628703932,
+      "updatedAt": 1794629077328,
+      "assignee": "scout",
+      "notes": "已完成。架构地图存 audit_out/scout_map.md，覆盖顶层目录职责、src 四子项目入口依赖、backend_handoff 四 stage 数据流向（含路径+行号）、可执行/冻结边界判定。"
+    },
+    {
+      "id": "task_mwfvlebj_2",
+      "title": "JS前端深度审计",
+      "description": "深度审计 src/ 全部 .mjs：kanban/queue/shop/report 四个小应用 + calc/fib 等工具函数。重点：边界条件、并发/竞态（queue/job.mjs）、状态一致性（kanban/board）、单测覆盖缺口。每个问题给证据位置与最小复现。可跑 node --test 验证。交付：问题清单文档（存 audit_out/js_audit.md）。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794628703935,
+      "updatedAt": 1794629129733,
+      "assignee": "js-auditor",
+      "notes": "JS 深度审计完成。产出 D:\\code\\hebaoCoder\\audit_out\\js_audit.md。确认 15 个真实缺陷（高3/中6/低6），全部经 node/node --test 实跑验证。关键：kanban 重复文本丢任务、isPalindrome 非字符串崩溃、fib 大n栈溢出；cart 多处 NaN/缺id 边界；queue 并发调度本身健壮，但外部 dequeue 可致 job 永久 pending。另附各 test 文件覆盖缺口清单。"
+    },
+    {
+      "id": "task_mwfvlebl_3",
+      "title": "Python预测管线深度审计",
+      "description": "深度审计 backend_handoff/program/ 的 Python 预测管线（run_pipeline 链路 + adaptive_prior 系四文件）。重点：数据泄漏风险（预处理是否用未来信息）、异常路径（缺列/空文件/重复时间戳）、口径一致性（inputs CSV ↔ outputs 结果）。产出与 js 相同格式问题清单：证据位置+最小复现+严重度（存 audit_out/py_audit.md）。",
+      "status": "in_progress",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794628703937,
+      "updatedAt": 1794628749601,
+      "assignee": "py-auditor"
+    },
+    {
+      "id": "task_mwfvlebm_4",
+      "title": "数据质量速报",
+      "description": "抽查 input_data_20261111_root/ 六大域数据集：目录结构、README 与 package_manifest 一致性、文件规模/时间跨度、明显坏档（空文件/编码/列名漂移）。不要全量读，抽样+元数据即可。产出数据质量速报（存 audit_out/data_audit.md）。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794628703938,
+      "updatedAt": 1794629280672,
+      "assignee": "data-auditor",
+      "notes": "数据质量速报 v2 已完成并落盘 audit_out/data_audit.md（7,913 B）。v2 在 v1 基础上补充：① sha256 全量核验 8/8——7 个文件与 manifest 一致，唯一偏差是根 README.md（实际 5,771 B/d428fe7a… vs 清单 5,720 B/09db259f…），manifest 生成后 README 被改过，清单条目过期（问题#0，低，数据文件全部一致）；② 程序化深抽：01 无重复时间戳+三段非空率确认按列稀疏模式（气象列前段空、价格列尾段缺）、04 两文件 hour 恰 1–24、05 恰 3 天/78 机组/价格 0–1000/无坏段。问题清单：#0 README 清单过期（低）、#1 硬链接源与模型目录在工作区内不可见（中/低）、#2 01 按列稀疏（低）、#3 04/05 带 BOM（低）、#4 02 中文需 UTF-8（提示）。"
+    }
+  ]
+}

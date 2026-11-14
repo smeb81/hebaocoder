@@ -1,0 +1,56 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwf0cqm7_1",
+      "title": "T1 目录结构与构建配置清点",
+      "description": "清点 D:\\code\\hebaoCoder 工作区顶层与常见子目录（src/、backend_handoff/、pelican-bike/、snake-game/、test/、test-e2e/、md-notes/ 等）的目录结构与构建配置。交付物：目录树概览、各目录内语言/框架判断依据、构建配置（package.json/tsconfig.json/requirements 等）清单。无依赖。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794576231871,
+      "updatedAt": 1794576385097,
+      "assignee": "scout",
+      "notes": "交付物：回执(send_message 发 lead)含目录树概览、各目录技术栈(backend_handoff=Python/电力报价场景生成、src=ESM JS 工具库、test-e2e=Playwright、其余纯前端)，构建配置文件清单(package.json/tsconfig/requirements.txt/package_manifest.json)，代码行数统计表(backend_handoff/program 10058 行为核心)。已 render 代码行数分布图。可直接作为 T2 走读基矗"
+    },
+    {
+      "id": "task_mwf0cxn3_2",
+      "title": "T2 核心模块源码走读",
+      "description": "在 T1 目录清点的成果基础上，走读核心模块源码（src/、backend_handoff 的 program/ 导入链等），梳理模块职责划分、数据流、入口。交付物：各核心模块职责描述、模块间依赖关系、关键实现要点。依赖 T1。",
+      "status": "done",
+      "dependsOn": [
+        "task_mwf0cqm7_1"
+      ],
+      "createdBy": "lead",
+      "createdAt": 1794576240975,
+      "updatedAt": 1794576598083,
+      "assignee": "reader",
+      "notes": "已走读 program 9 模块 + src 计算库。交付物：核心模块职责表、数据流图（preprocess→modeling→generate→analyze，run_pipeline 编排 7 stage）、关键实现要点（安全/时间/插补/推理隔离/签名证据链）。详见发往 lead 的回执。"
+    },
+    {
+      "id": "task_mwf0cxn5_3",
+      "title": "T3 测试覆盖与代码质量评估",
+      "description": "在 T1 目录清点基础上，评估测试覆盖（test/、test-e2e/、run_check.py 验收等）与代码质量，使用 code-review 技能方法论做高信号扫描。交付物：测试覆盖评价、代码质量问题清单（file:line + 严重度）、改进建议素材。依赖 T1。",
+      "status": "in_progress",
+      "dependsOn": [
+        "task_mwf0cqm7_1"
+      ],
+      "createdBy": "lead",
+      "createdAt": 1794576240977,
+      "updatedAt": 1794576421098,
+      "assignee": "reviewer"
+    },
+    {
+      "id": "task_mwf0d1ws_4",
+      "title": "T4 汇总报告撰写",
+      "description": "由 lead 亲自撰写最终报告。基于 T2（模块走读）、T3（测试与质量）成果，汇总技术栈清单、模块职责划分、测试覆盖评价、3 条最重要的改进建议，并用 render 画「各目录代码行数分布」图。依赖 T2、T3。",
+      "status": "ready",
+      "dependsOn": [
+        "task_mwf0cxn3_2",
+        "task_mwf0cxn5_3"
+      ],
+      "createdBy": "lead",
+      "createdAt": 1794576246508,
+      "updatedAt": 1794576246508
+    }
+  ]
+}

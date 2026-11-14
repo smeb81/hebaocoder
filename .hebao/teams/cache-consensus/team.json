@@ -1,0 +1,27 @@
+{
+  "name": "cache-consensus",
+  "createdAt": 1794643158733,
+  "lead": {
+    "conversationId": "3ee9342c-ad49-4eb5-9e27-6ed000f5c524",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794643158733
+    },
+    {
+      "name": "impl-engineer",
+      "role": "teammate",
+      "joinedAt": 1794643191606
+    },
+    {
+      "name": "safety-auditor",
+      "role": "teammate",
+      "joinedAt": 1794643192293
+    }
+  ],
+  "disbanded": true,
+  "disbandedAt": 1794643550990
+}

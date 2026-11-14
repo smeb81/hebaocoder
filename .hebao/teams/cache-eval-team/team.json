@@ -1,0 +1,25 @@
+{
+  "name": "cache-eval-team",
+  "createdAt": 1794642079243,
+  "lead": {
+    "conversationId": "4b9670e1-f3d9-4377-bc07-d7bc510c0ddf",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794642079243
+    },
+    {
+      "name": "impl-engineer",
+      "role": "teammate",
+      "joinedAt": 1794642119688
+    },
+    {
+      "name": "safety-auditor",
+      "role": "teammate",
+      "joinedAt": 1794642120409
+    }
+  ]
+}

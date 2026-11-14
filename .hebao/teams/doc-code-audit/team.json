@@ -1,0 +1,25 @@
+{
+  "name": "doc-code-audit",
+  "createdAt": 1794620235229,
+  "lead": {
+    "conversationId": "b88d7d76-5931-4995-acc5-482d619d6890",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794620235229
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794620251706
+    },
+    {
+      "name": "note-auditor",
+      "role": "teammate",
+      "joinedAt": 1794620319873
+    }
+  ]
+}

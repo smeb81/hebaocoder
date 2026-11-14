@@ -1,0 +1,46 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwftznwk_1",
+      "title": "scout：全工作区架构测绘",
+      "description": "explore 型只读调研。测绘 D:\\code\\hebaoCoder 全工作区——目录职责、各子项目入口/依赖/运行方式（package.json scripts）、数据流向（backend_handoff 管线 inputs→program→outputs）。产出架构地图（关键文件给路径+行号）。交付物：报告文件（如 scout-report.md），结论+交付物路径通过 send_message 回执给 lead。",
+      "status": "in_progress",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794626010308,
+      "updatedAt": 1794626053672,
+      "assignee": "scout"
+    },
+    {
+      "id": "task_mwftznwm_2",
+      "title": "js-auditor：前端/JS 深度审计",
+      "description": "general 型。深度审计 src/ 全部 .mjs——kanban/queue/shop/report 四个小应用 + calc/fib 等工具函数。重点：边界条件、并发/竞态（queue/job.mjs）、状态一致性（kanban/board）、单测覆盖缺口。每个问题给证据位置+最小复现。可跑 node --test 验证。产出同格式问题清单，交付物路径+结论 send_message 回执。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794626010310,
+      "updatedAt": 1794626010310
+    },
+    {
+      "id": "task_mwftznwo_3",
+      "title": "py-auditor：backend_handoff Python 管线审计",
+      "description": "general 型。深度审计 backend_handoff/program/ 的 Python 预测管线（run_pipeline 链路 + adaptive_prior 系四文件）。重点：数据泄漏风险（预处理是否用了未来信息）、异常路径（缺列/空文件/重复时间戳）、口径一致性（inputs CSV ↔ outputs 结果）。产出同格式问题清单，交付物路径+结论 send_message 回执。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794626010312,
+      "updatedAt": 1794626010312
+    },
+    {
+      "id": "task_mwftznwp_4",
+      "title": "data-auditor：输入数据集质量抽查",
+      "description": "explore 型只读调研。抽查 input_data_20261111_root/ 六大域数据集——目录结构、README 与 package_manifest 一致性、文件规模/时间跨度、明显坏档（空文件/编码/列名漂移）。不要全量读，抽样+元数据即可。产出数据质量速报，交付物路径+结论 send_message 回执。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794626010313,
+      "updatedAt": 1794626010313
+    }
+  ]
+}  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "quality_audit",
+  "createdAt": 1794634034973,
+  "lead": {
+    "conversationId": "16ce5057-84bb-497c-a489-4983f3ef1eec",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794634034973
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794634073654
+    },
+    {
+      "name": "js-auditor",
+      "role": "teammate",
+      "joinedAt": 1794634074388
+    },
+    {
+      "name": "py-auditor",
+      "role": "teammate",
+      "joinedAt": 1794634075128
+    },
+    {
+      "name": "data-auditor",
+      "role": "teammate",
+      "joinedAt": 1794634076378
+    }
+  ],
+  "disbanded": true,
+  "disbandedAt": 1794635058073
+}

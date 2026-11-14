@@ -1,0 +1,35 @@
+{
+  "name": "quality-survey",
+  "createdAt": 1794623280862,
+  "lead": {
+    "conversationId": "6984c78b-fbfa-4d01-9dca-dfd1c6813a9a",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794623280862
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794623325243
+    },
+    {
+      "name": "js-auditor",
+      "role": "teammate",
+      "joinedAt": 1794623325972
+    },
+    {
+      "name": "py-auditor",
+      "role": "teammate",
+      "joinedAt": 1794623326680
+    },
+    {
+      "name": "data-auditor",
+      "role": "teammate",
+      "joinedAt": 1794623327901
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "quality-scan",
+  "createdAt": 1794625995195,
+  "lead": {
+    "conversationId": "6b37bd2a-3c96-4752-ba14-6d1711cd8121",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794625995195
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794626038409
+    },
+    {
+      "name": "js-auditor",
+      "role": "teammate",
+      "joinedAt": 1794626039136
+    },
+    {
+      "name": "py-auditor",
+      "role": "teammate",
+      "joinedAt": 1794626039904
+    },
+    {
+      "name": "data-auditor",
+      "role": "teammate",
+      "joinedAt": 1794626041305
+    },
+    {
+      "name": "py-auditor2",
+      "role": "teammate",
+      "joinedAt": 1794627012021
+    }
+  ]
+}

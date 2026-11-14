@@ -1,0 +1,27 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwezttpv_1",
+      "title": "清点 D:\\code\\hebaoCoder 目录结构",
+      "description": "递归列出 D:\\code\\hebaoCoder 的一级与二级目录清单（含子目录名），标注每一级目录的类型（目录/文件）。交付物：层级目录树文本，覆盖一级、二级全部条目。写入工作区临时文件 survey_dir_structure.md 并在完成后回报结论。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794575349427,
+      "updatedAt": 1794575564212,
+      "assignee": "dir-scanner",
+      "notes": "目录结构已清点，交付物写入 .hebao_survey_dir_structure.md"
+    },
+    {
+      "id": "task_mwezttpx_2",
+      "title": "统计用途与规模（总文件数/各类别规模）",
+      "description": "对 D:\\code\\hebaoCoder 做规模与用途统计：1) 总文件数；2) 各一级目录下文件数分布；3) 按文件类型（如 .py/.md/.json/.csv/.js 等）计数分布；4) 推断各主要目录的业务用途（可结合入口文件、README 等线索，只做只读推断）。交付物：结果写入临时文件 survey_stats.md 并在完成后回报结论。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794575349429,
+      "updatedAt": 1794575564215,
+      "assignee": "stats-counter"
+    }
+  ]
+}

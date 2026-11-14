@@ -1,0 +1,35 @@
+{
+  "name": "hebao-inspect-team",
+  "createdAt": 1794627922194,
+  "lead": {
+    "conversationId": "2c137c4c-5c5b-4b64-8ed9-ec40f0628b7c",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794627922194
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794627959102
+    },
+    {
+      "name": "js-auditor",
+      "role": "teammate",
+      "joinedAt": 1794627959779
+    },
+    {
+      "name": "py-auditor",
+      "role": "teammate",
+      "joinedAt": 1794627960487
+    },
+    {
+      "name": "data-auditor",
+      "role": "teammate",
+      "joinedAt": 1794627961735
+    }
+  ]
+}

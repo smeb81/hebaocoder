@@ -1,0 +1,58 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwf1k40v_1",
+      "title": "盘点工作区含源码目录",
+      "description": "scout 任务：盘点 D:\\code\\hebaoCoder 下所有含源码的目录，识别各目录的语言/框架/入口文件/是否有测试。范围至少覆盖：pelican-bike、snake-game、md-notes、backend_handoff、src、test、test-e2e，以及根级散文件（gen-calc-intro.cjs 等）。交付物：一份目录清单（markdown，写入工作区 .hebao/survey/scount.md），每项含 语言|框架|入口|测试有无|备注。只做盘点，不做深度代码评审。",
+      "status": "in_progress",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794578255455,
+      "updatedAt": 1794578294355,
+      "assignee": "scout"
+    },
+    {
+      "id": "task_mwf1k40x_2",
+      "title": "评审 pelican-bike + snake-game 前端项目",
+      "description": "reviewer 任务：对 pelican-bike/（pelican.html + pelican-render.png）与 snake-game/（index.html）做代码评审，另审核 test-e2e/（pelican.render.test.cjs、snake.e2e.test.cjs、_repro_snake.cjs）与这两个页面的关联。评审规范：自行加载 code-review 技能（skill name=code-review）并按流程执行，lead 不代劳。交付物：问题清单写入 .hebao/survey/review-pelican-snake.md，按严重度分级（阻断/重要/建议），写明验收口径。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794578255457,
+      "updatedAt": 1794578255457
+    },
+    {
+      "id": "task_mwf1k40z_3",
+      "title": "评审 md-notes 项目",
+      "description": "reviewer 任务：对 md-notes/（app.js、markdown.js、storage.js、styles.css、index.html）做代码评审。评审规范：自行加载 code-review 技能（skill name=code-review）并按流程执行，lead 不代劳。交付物：问题清单写入 .hebao/survey/review-mdnotes.md，按严重度分级（阻断/重要/建议），写明验收口径。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794578255459,
+      "updatedAt": 1794578255459
+    },
+    {
+      "id": "task_mwf1k410_4",
+      "title": "评审 src 模块集",
+      "description": "reviewer 任务：对 src/ 下所有源码模块做评审，含根级 mjs（calc、fib、isPalindrome、stringStats、long-demo、ma/mb/mc/md、uc-check）+ 子目录 kanban/、queue/、report/、shop/，并关联 test/ 与 src 内的 .test.mjs 测试。评审规范：自行加载 code-review 技能（skill name=code-review）并按流程执行，lead 不代劳。交付物：问题清单写入 .hebao/survey/review-src.md，按严重度分级（阻断/重要/建议），写明验收口径。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794578255460,
+      "updatedAt": 1794578255460
+    },
+    {
+      "id": "task_mwf1k411_5",
+      "title": "评审 backend_handoff 交付包",
+      "description": "reviewer 任务：对 backend_handoff/（Python 现货竞价场景生成交付包）做代码评审，重点 program/（run_pipeline.py 等）、run_check.py、extract_6units.py、requirements.txt、README.md。评审规范：自行加载 code-review 技能（skill name=code-review）并按流程执行，lead 不代劳。交付物：问题清单写入 .hebao/survey/review-backend.md，按严重度分级（阻断/重要/建议），写明验收口径。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794578255461,
+      "updatedAt": 1794578255461
+    }
+  ]
+}55461
+    }
+  ]
+}

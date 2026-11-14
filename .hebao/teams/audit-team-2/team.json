@@ -1,0 +1,20 @@
+{
+  "name": "audit-team-2",
+  "createdAt": 1794640971361,
+  "lead": {
+    "conversationId": "396b537b-a8d5-4431-8e94-ceb883543e35",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794640971361
+    },
+    {
+      "name": "py-checker-2",
+      "role": "teammate",
+      "joinedAt": 1794640980399
+    }
+  ]
+}

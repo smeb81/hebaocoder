@@ -1,0 +1,33 @@
+# ===== hebaoCoder 工作区 .gitignore =====
+# 单仓管理多独立工程（calc-tool 前端 / 玩具 / backend_handoff 电力市场推理包 / 数据）
+
+# ---- 运行时 / 依赖 ----
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# ---- 前端构建产物 / 缓存 ----
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# ---- backend_handoff：超大冻结模型、预测输出与缓存（不入库） ----
+backend_handoff/model/
+backend_handoff/runs/
+backend_handoff/outputs/
+backend_handoff/cache_eval/
+backend_handoff/*.joblib
+*.joblib
+
+# ---- 数据包（73MB zip + 281MB 解压副本，另行归档保存，不入库） ----
+input_data_20261111(1).zip
+input_data_20261111_root/
+
+# ---- 历史归档产物（一次性审计/演示材料，不入库；如需留痕请单独提交快照） ----
+archive/
+
+# ---- 工具运行时状态（hebao 自身元数据） ----
+.hebao/tmp/
+.hebao_tmp

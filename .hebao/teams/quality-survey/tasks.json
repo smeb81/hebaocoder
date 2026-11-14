@@ -1,0 +1,51 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwfsdi3p_1",
+      "title": "scout：全工作区架构测绘",
+      "description": "对 D:\\code\\hebaoCoder 全工作区做只读测绘（explore型）：目录职责、各子项目入口/依赖/运行方式（package.json scripts）、数据流向（backend_handoff 管线：inputs→program→outputs）。产出：架构地图（关键文件给路径+行号）。交付格式：markdown 报告，写明架构地图与数据流，关键文件附路径+行号。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794623296741,
+      "updatedAt": 1794623648127,
+      "assignee": "scout",
+      "notes": "产出架构地图：.hebao/reports/scout_archmap.md。覆盖目录职责、四个前端应用入口、四阶段管线数据流（run_pipeline.py 行号定位）、六域数据包清单。"
+    },
+    {
+      "id": "task_mwfsdi3r_2",
+      "title": "js-auditor：深度审计 src/ 全部 .mjs",
+      "description": "对 D:\\code\\hebaoCoder\\src\\ 下全部 .mjs 做深度审计（general型）：kanban/queue/shop/report 四个小应用 + calc/fib 等工具函数。重点：边界条件、并发/竞态（queue/job.mjs）、状态一致性（kanban/board）、单测覆盖缺口。每个问题给证据位置（文件+行号）与最小复现。可跑 node --test 验证。交付格式：markdown 问题清单，每问题含严重度、证据位置、最小复现、建议修复。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794623296743,
+      "updatedAt": 1794623663285,
+      "assignee": "js-auditor",
+      "notes": "审计完成。报告：.hebao/reports/js_audit.md。高4/中3/低4，全部实证复现。核心：queue重试次数比maxRetries多一次、queue运行期入队漏处理、kanban多同名迁移丢数据、job并发run无守卫。"
+    },
+    {
+      "id": "task_mwfsdi3t_3",
+      "title": "py-auditor：深度审计 backend_handoff Python 预测管线",
+      "description": "对 D:\\code\\hebaoCoder\\backend_handoff\\program\\ 的 Python 预测管线做深度审计（general型）：run_pipeline 链路 + adaptive_prior 系四文件。重点：数据泄漏风险（预处理是否用了未来信息）、异常路径（缺列/空文件/重复时间戳）、口径一致性（inputs CSV ↔ outputs 结果）。交付格式：markdown 问题清单，每问题含严重度、证据位置（文件+行号）、最小复现、建议修复。运行环境：用 hebao_handoff 环境 python.exe + PYTHONIOENCODING=utf-8。",
+      "status": "in_progress",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794623296745,
+      "updatedAt": 1794623349990,
+      "assignee": "py-auditor"
+    },
+    {
+      "id": "task_mwfsdi3u_4",
+      "title": "data-auditor：抽查 input_data_20261111_root 六大域数据集",
+      "description": "对 D:\\code\\hebaoCoder\\input_data_20261111_root\\ 六大域数据集做抽查（explore型）：目录结构、README 与 package_manifest 一致性、文件规模/时间跨度、明显坏档（空文件/编码/列名漂移）。不要全量读，抽样+元数据即可。交付格式：markdown 数据质量速报，含各域元数据、明显坏档清单、一致性结论。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794623296746,
+      "updatedAt": 1794623503863,
+      "assignee": "data-auditor",
+      "notes": "完成六大域数据抽查，速报已写入 .hebao/reports/data_quality.md"
+    }
+  ]
+}

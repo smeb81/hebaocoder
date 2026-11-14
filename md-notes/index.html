@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown 笔记本</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 左侧笔记列表栏 -->
+    <aside id="sidebar">
+      <header id="sidebar-header">
+        <h1>Markdown 笔记本</h1>
+        <input type="text" id="search-input" placeholder="搜索笔记…" autocomplete="off">
+        <button id="new-note-btn" title="新建笔记">＋ 新建</button>
+      </header>
+      <nav id="note-list">
+        <!-- 动态渲染 -->
+      </nav>
+    </aside>
+
+    <!-- 右侧编辑/预览双栏 -->
+    <main id="editor-area">
+      <div class="editor-pane">
+        <div class="pane-label">编辑</div>
+        <textarea id="editor" placeholder="开始书写 Markdown…" spellcheck="false"></textarea>
+      </div>
+      <div class="preview-pane">
+        <div class="pane-label">预览</div>
+        <div id="preview" class="preview-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="markdown.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

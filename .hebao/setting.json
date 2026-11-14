@@ -1,0 +1,42 @@
+{
+  "$comment": "荷宝权限规则（L1 静态拦截层）：deny 只留机器危险级（毁盘/关机/提权），其余操作下探 L2 工具自检 → L3 分类器 → L4 审批卡。改动即生效（mtime 热加载）。",
+  "allow": [
+    "read",
+    "glob",
+    "grep",
+    "tool_search",
+    "lsp_definition",
+    "lsp_diagnostics",
+    "lsp_hover",
+    "lsp_references",
+    "lsp_symbols",
+    "bash:git status*",
+    "bash:git diff*",
+    "bash:git log*",
+    "bash:git show*",
+    "bash:git branch",
+    "bash:ls*",
+    "bash:dir*",
+    "bash:pwd",
+    "bash:cat *",
+    "bash:type *",
+    "bash:echo *"
+  ],
+  "deny": [
+    "bash:*rm -rf /",
+    "bash:*rm -rf /*",
+    "bash:*rm -rf ~*",
+    "bash:format*",
+    "bash:*mkfs*",
+    "bash:*diskpart*",
+    "bash:*dd*of=/dev/*",
+    "bash:shutdown*",
+    "bash:*shutdown*",
+    "bash:reboot*",
+    "bash:*reboot*",
+    "bash:poweroff*",
+    "bash:halt*",
+    "bash:sudo*",
+    "bash:*chmod*777*"
+  ]
+}

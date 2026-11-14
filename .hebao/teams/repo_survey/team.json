@@ -1,0 +1,30 @@
+{
+  "name": "repo_survey",
+  "createdAt": 1794576225604,
+  "lead": {
+    "conversationId": "4611ce10-9343-4173-b8ad-b831334affa8",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794576225604
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794576257548
+    },
+    {
+      "name": "reader",
+      "role": "teammate",
+      "joinedAt": 1794576411049
+    },
+    {
+      "name": "reviewer",
+      "role": "teammate",
+      "joinedAt": 1794576411723
+    }
+  ]
+}

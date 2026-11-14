@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwg3kady_1",
+      "title": "实现派·缓存方案可行性评估",
+      "description": "从\"让管线明显变快\"的立场出发，评估给 backend_handoff 的 run_pipeline.py --stage infer 加结果缓存层的可行性。需要识别：哪些阶段可缓存、用什么 key 判断命中、命中时哪些文件可直接复用、预计提速多少。交付物：可行性报告（建议缓存 key 组成 + 可复用文件清单 + 提速估计），路径 D:\\code\\hebaoCoder\\backend_handoff\\cache_eval\\impl_report.md（自行建目录写入）。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794642089110,
+      "updatedAt": 1794642426107,
+      "assignee": "impl-engineer",
+      "notes": "可行性报告已落盘 cache_eval/impl_report.md，结论：可行且收益显著，命中缓存可把 infer 从 20~50s 压到 <2s。已核对 model_bundle 106MB、generate/analyze 均无随机采样（确定性可缓存）。"
+    },
+    {
+      "id": "task_mwg3kae0_2",
+      "title": "安全派·缓存命中正确性审计",
+      "description": "从\"绝不让旧结果冒充新结果\"的立场出发，审计缓存命中判断的充分性。重点：forecast 内容变化（非仅文件名）、quote-history 增量 merge 语义（同机组同日替换）、模型签名绑定（prepared_signature/source_fingerprints/inference_signature）、输出目录隔离、任何可能导致命中却语义不同的边界情况。交付物：风险审计报告（命中判断必须覆盖的字段 + 最坏误命中场景 + 兜底防线），路径 D:\\code\\hebaoCoder\\backend_handoff\\cache_eval\\safety_report.md（自行建目录写入）。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794642089112,
+      "updatedAt": 1794642346974,
+      "assignee": "safety-auditor",
+      "notes": "安全审计报告已产出，路径 backend_handoff/cache_eval/safety_report.md"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# backend_handoff 运行依赖
+# Python >= 3.11
+# numpy / pandas / scipy 用发行版或 conda 基础环境即可；sklearn 三件套按下列版本固定。
+
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2
+joblib==1.5.2
+threadpoolctl==3.6.0
+
+# 仅在需要生成 report.html / 图表时安装（analyze 阶段）
+matplotlib==3.11.1
+
+# 不需要：torch、catboost、plotly。它们只服务已冻结的 Transformer / CatBoost 对比实验，
+# 本包不含这两个报价后端，也不含 _deps 目录。

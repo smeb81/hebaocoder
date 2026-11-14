@@ -1,0 +1,52 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwfzncei_1",
+      "title": "全工作区架构测绘（scout）",
+      "description": "explore 型：测绘 D:\\code\\hebaoCoder 全工作区——目录职责、各子项目入口/依赖/运行方式（package.json scripts）、数据流向（backend_handoff 管线 inputs→program→outputs）。交付物：架构地图文档，关键文件给路径+行号。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794635513226,
+      "updatedAt": 1794635877241,
+      "assignee": "scout",
+      "notes": "架构地图已交付 audit_reports/scout_map.md，覆盖顶层目录职责、backend_handoff 管线数据流向（含防泄漏闸门行号）、src 四小应用与工具函数坐标、数据包六域、文件统计。"
+    },
+    {
+      "id": "task_mwfzncek_2",
+      "title": "JS 预测技术线深度审计（js-auditor）",
+      "description": "general 型：深度审计 src/ 全部 .mjs——kanban/queue/shop/report 四个小应用 + calc/fib 等工具函数。重点：边界条件、并发/竞态（queue/job.mjs）、状态一致性（kanban/board）、单测覆盖缺口。每个问题给证据位置与最小复现。可跑 node --test 验证。产出同格式问题清单。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794635513228,
+      "updatedAt": 1794635986675,
+      "assignee": "js-auditor",
+      "notes": "完成 src/ 全部 .mjs 深度审计，报告落盘 audit_reports/js_audit.md。基线 node --test 28/28 通过；发现问题 12 项：P1×3、P2×5、P3×4。"
+    },
+    {
+      "id": "task_mwfzncem_3",
+      "title": "Python 预测管线深度审计（py-auditor）",
+      "description": "general 型：深度审计 backend_handoff/program/ 的 Python 预测管线（run_pipeline 链路 + adaptive_prior 系四文件）。重点：数据泄漏风险（预处理是否用未来信息）、异常路径（缺列/空文件/重复时间戳）、口径一致性（inputs CSV ↔ outputs 结果）。产出同格式问题清单。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794635513230,
+      "updatedAt": 1794636938777,
+      "assignee": "py-auditor-2",
+      "notes": "完成 backend_handoff/program/ 全部 9 个 .py 深度审计，报告落盘 audit_reports/py_audit.md。防泄漏防线严谨（来源指纹全程比对、时间硬隔离、读回核验、仅训练块拟合），P1 无稳定可复现未来泄漏；发现 P2×4、P3×4，其中 P2-1（_boundary_score 全缺测返回 inf 被 min 选中）与 P2-6（bids 重复未查重致静默错位）为静默错误路径，建议优先整改。"
+    },
+    {
+      "id": "task_mwfzncen_4",
+      "title": "数据集质量抽查（data-auditor）",
+      "description": "explore 型：抽查 input_data_20261111_root/ 六大域数据集——目录结构、README 与 package_manifest 一致性、文件规模/时间跨度、明显坏档（空文件/编码/列名漂移）。不要全量读，抽样+元数据即可。产出数据质量速报。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794635513231,
+      "updatedAt": 1794635815135,
+      "assignee": "data-auditor",
+      "notes": "六大域数据包整体质量良好，发现3个低/中级问题，速报已写入 audit_reports/data_audit.md"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "quality-sweep-2",
+  "createdAt": 1794639348908,
+  "lead": {
+    "conversationId": "b8677bfe-4132-49f4-a962-ecf76cfa25a6",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794639348908
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794639373678
+    },
+    {
+      "name": "js-auditor",
+      "role": "teammate",
+      "joinedAt": 1794639374449
+    },
+    {
+      "name": "py-auditor",
+      "role": "teammate",
+      "joinedAt": 1794639375147
+    },
+    {
+      "name": "data-auditor",
+      "role": "teammate",
+      "joinedAt": 1794639375816
+    }
+  ]
+}

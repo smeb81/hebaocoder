@@ -1,0 +1,27 @@
+{
+  "name": "hebao_workspace_survey",
+  "createdAt": 1794575957862,
+  "lead": {
+    "conversationId": "cd235287-6ce5-40a4-b7f2-022dea20d3af",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794575957862
+    },
+    {
+      "name": "dir-survey",
+      "role": "teammate",
+      "joinedAt": 1794575979850
+    },
+    {
+      "name": "size-survey",
+      "role": "teammate",
+      "joinedAt": 1794575980508
+    }
+  ],
+  "disbanded": true,
+  "disbandedAt": 1794576077661
+}

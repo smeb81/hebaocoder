@@ -1,0 +1,35 @@
+{
+  "name": "workspace_audit",
+  "createdAt": 1794628693556,
+  "lead": {
+    "conversationId": "34015bb7-2a9e-4189-baa3-d77abf26fd31",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794628693556
+    },
+    {
+      "name": "scout",
+      "role": "teammate",
+      "joinedAt": 1794628732077
+    },
+    {
+      "name": "js-auditor",
+      "role": "teammate",
+      "joinedAt": 1794628732786
+    },
+    {
+      "name": "py-auditor",
+      "role": "teammate",
+      "joinedAt": 1794628733456
+    },
+    {
+      "name": "data-auditor",
+      "role": "teammate",
+      "joinedAt": 1794628734117
+    }
+  ]
+}

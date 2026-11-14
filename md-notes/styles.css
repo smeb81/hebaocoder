@@ -1,0 +1,322 @@
+/* 深色主题 */
+:root {
+  --bg: #1e1e2e;
+  --bg-sidebar: #181825;
+  --bg-editor: #1e1e2e;
+  --bg-preview: #24273a;
+  --bg-item-hover: #313244;
+  --bg-item-active: #45475a;
+  --border: #313244;
+  --text: #cdd6f4;
+  --text-dim: #7f849c;
+  --text-bright: #ffffff;
+  --accent: #89b4fa;
+  --accent-strong: #6c96e8;
+  --danger: #f38ba8;
+  --code-bg: #181825;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- 左侧栏 ---------- */
+#sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar-header {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#sidebar-header h1 {
+  font-size: 15px;
+  color: var(--text-bright);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  background: var(--bg-item-hover);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+#search-input:focus {
+  border-color: var(--accent);
+}
+
+#search-input::placeholder {
+  color: var(--text-dim);
+}
+
+#new-note-btn {
+  width: 100%;
+  padding: 8px 0;
+  background: var(--accent-strong);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#new-note-btn:hover {
+  background: var(--accent);
+}
+
+/* 笔记列表 */
+#note-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  margin: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.15s;
+}
+
+.note-item:hover {
+  background: var(--bg-item-hover);
+}
+
+.note-item.active {
+  background: var(--bg-item-active);
+  color: var(--text-bright);
+}
+
+.note-item .note-title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.note-item .note-meta {
+  font-size: 11px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.note-item .delete-note-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  opacity: 0;
+  transition: color 0.15s, opacity 0.15s;
+}
+
+.note-item:hover .delete-note-btn {
+  opacity: 1;
+}
+
+.note-item .delete-note-btn:hover {
+  color: var(--danger);
+}
+
+#note-list .empty-tip {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* ---------- 右侧编辑区 ---------- */
+#editor-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.editor-pane,
+.preview-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.editor-pane {
+  border-right: 1px solid var(--border);
+  background: var(--bg-editor);
+}
+
+.pane-label {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+#editor {
+  flex: 1;
+  width: 100%;
+  padding: 16px;
+  background: var(--bg-editor);
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---------- 预览区 ---------- */
+.preview-pane {
+  background: var(--bg-preview);
+  overflow-y: auto;
+}
+
+.preview-content {
+  padding: 20px 22px;
+  max-width: 760px;
+}
+
+.preview-content h1,
+.preview-content h2,
+.preview-content h3 {
+  margin: 1.2em 0 0.5em;
+  line-height: 1.3;
+  color: var(--text-bright);
+}
+
+.preview-content h1 {
+  font-size: 1.7em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3em;
+}
+
+.preview-content h2 {
+  font-size: 1.4em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25em;
+}
+
+.preview-content h3 {
+  font-size: 1.15em;
+}
+
+.preview-content p {
+  margin: 0.6em 0;
+}
+
+.preview-content strong {
+  color: var(--text-bright);
+  font-weight: 700;
+}
+
+.preview-content em {
+  color: var(--accent);
+}
+
+.preview-content code {
+  background: var(--code-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  color: #f9e2af;
+}
+
+.preview-content pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 0.8em 0;
+  overflow-x: auto;
+}
+
+.preview-content pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+}
+
+.preview-content ul {
+  margin: 0.6em 0;
+  padding-left: 1.6em;
+}
+
+.preview-content li {
+  margin: 0.25em 0;
+}
+
+.preview-content blockquote {
+  margin: 0.8em 0;
+  padding: 6px 14px;
+  border-left: 4px solid var(--accent);
+  background: rgba(137, 180, 250, 0.08);
+  color: var(--text-dim);
+}
+
+.preview-content blockquote p {
+  margin: 0.3em 0;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}

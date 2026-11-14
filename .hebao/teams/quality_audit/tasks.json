@@ -1,0 +1,51 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwfyrwe9_1",
+      "title": "scout：全工作区架构测绘",
+      "description": "explore 型测绘 D:\\code\\hebaoCoder。产出架构地图：目录职责、各子项目入口/依赖/运行方式（package.json scripts）、数据流向（backend_handoff 管线 inputs→program→outputs）。关键文件给路径+行号。交付物：架构地图文档。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794634046145,
+      "updatedAt": 1794634286183,
+      "assignee": "scout",
+      "notes": "全工作区架构测绘完成。交付物：《architecture-map-2026.md》（新增）。与既有 .hebao/reports/scout_archmap.md 交叉核验一致，但发现两处过时记载需更新。"
+    },
+    {
+      "id": "task_mwfyrwec_2",
+      "title": "js-auditor：src/ 全部 .mjs 深度审计",
+      "description": "general 型审计 src/ 全部 .mjs——kanban/queue/shop/report 四个小应用 + calc/fib 等工具。重点：边界条件、并发/竞态（queue/job.mjs）、状态一致性（kanban/board）、单测覆盖缺口。每个问题给证据位置与最小复现。可跑 node --test 验证。产出：问题清单（同格式）。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794634046148,
+      "updatedAt": 1794634325597,
+      "assignee": "js-auditor",
+      "notes": "完成 src/ 全部 .mjs 深度审计。交付物：audit_out/js_audit.md（含 15 项问题清单+行号+最小复现+测试缺口）。所有问题均经 node 实测复现确认属实，未改动任何业务代码。"
+    },
+    {
+      "id": "task_mwfyrwee_3",
+      "title": "py-auditor：backend_handoff/program/ Python 管线审计",
+      "description": "general 型审计 backend_handoff/program/ 的 Python 预测管线（run_pipeline 链路 + adaptive_prior 系四文件）。重点：数据泄漏风险（预处理是否用未来信息）、异常路径（缺列/空文件/重复时间戳）、口径一致性（inputs CSV ↔ outputs 结果）。产出：同格式问题清单。",
+      "status": "in_progress",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794634046150,
+      "updatedAt": 1794634096413,
+      "assignee": "py-auditor"
+    },
+    {
+      "id": "task_mwfyrweg_4",
+      "title": "data-auditor：input_data_20261111_root/ 数据质量抽查",
+      "description": "explore 型抽查 input_data_20261111_root/ 六大域数据集。目录结构、README 与 package_manifest 一致性、文件规模/时间跨度、明显坏档（空文件/编码/列名漂移）。抽样+元数据即可，勿全量读。产出：数据质量速报。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794634046152,
+      "updatedAt": 1794634351256,
+      "assignee": "data-auditor",
+      "notes": "完成六大域数据质量抽查，速报已写至 audit_out/data_quality_speedreport.md"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "workspace-survey",
+  "createdAt": 1794575349426,
+  "lead": {
+    "conversationId": "a5c1e711-a5e7-4d30-9844-2bc7326a5bb3",
+    "agentName": "lead"
+  },
+  "members": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "joinedAt": 1794575349426
+    },
+    {
+      "name": "dir-scanner",
+      "role": "teammate",
+      "joinedAt": 1794575362705
+    },
+    {
+      "name": "stats-counter",
+      "role": "teammate",
+      "joinedAt": 1794575363338
+    }
+  ],
+  "disbanded": true,
+  "disbandedAt": 1794575583690
+}

@@ -1,0 +1,10 @@
+{
+  "servers": [
+    {
+      "name": "ts",
+      "command": "typescript-language-server",
+      "args": ["--stdio"],
+      "extensions": [".ts", ".tsx"]
+    }
+  ]
+}

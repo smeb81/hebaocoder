@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwg1rpmq_1",
+      "title": "scout：全工作区架构测绘",
+      "description": "测绘 D:\\code\\hebaoCoder 全工作区：目录职责、各子项目入口/依赖/运行方式（package.json scripts）、数据流向（backend_handoff 管线：inputs → program → outputs）。产出：架构地图（关键文件给路径+行号）。交付物写入 D:\\code\\hebaoCoder\\audit_reports\\scout-report.md。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794639076226,
+      "updatedAt": 1794639076226
+    },
+    {
+      "id": "task_mwg1rpms_2",
+      "title": "js-auditor：src JS 深度审计",
+      "description": "深度审计 D:\\code\\hebaoCoder\\src\\ 全部 .mjs：kanban/queue/shop/report 四个小应用 + calc/fib 等工具函数。重点：边界条件、并发/竞态（queue/job.mjs）、状态一致性（kanban/board）、单测覆盖缺口。每个问题给证据位置与最小复现。可跑 node --test 验证。交付物：audit_reports\\js-audit-report.md。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794639076228,
+      "updatedAt": 1794639076228
+    },
+    {
+      "id": "task_mwg1rpmu_3",
+      "title": "py-auditor：backend Python 管线审计",
+      "description": "深度审计 backend_handoff\\program\\ 的 Python 预测管线（run_pipeline 链路 + adaptive_prior 系四文件）。重点：数据泄漏风险（预处理是否用了未来信息）、异常路径（缺列/空文件/重复时间戳）、口径一致性（inputs CSV ↔ outputs 结果）。交付物：audit_reports\\py-audit-report.md。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794639076230,
+      "updatedAt": 1794639076230
+    },
+    {
+      "id": "task_mwg1rpmv_4",
+      "title": "data-auditor：输入数据集质量速报",
+      "description": "抽查 D:\\code\\hebaoCoder\\input_data_20261111_root\\ 六大域数据集：目录结构、README 与 package_manifest 一致性、文件规模/时间跨度、明显坏档（空文件/编码/列名漂移）。不要全量读，抽样+元数据即可。交付物：audit_reports\\data-audit-report.md。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794639076231,
+      "updatedAt": 1794639076231
+    }
+  ]
+}

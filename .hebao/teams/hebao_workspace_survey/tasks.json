@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwf070gy_1",
+      "title": "调研工作区目录结构与一级目录文件数",
+      "description": "梳理 D:\\code\\hebaoCoder 根目录：列出所有一级目录（与根级文件），统计每个一级目录下的文件数量（含子目录递归），以及根级散落文件数。交付：每个一级目录名 + 文件数（含百分比），根级文件清单。以结构化文本回执给 lead。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794575964706,
+      "updatedAt": 1794576055645,
+      "assignee": "dir-survey",
+      "notes": "采用 find -type f 实测（覆盖隐藏文件，排除 .git，不存在 node_modules/dist，无忽略损失）。总文件 732（含根级 12）。"
+    },
+    {
+      "id": "task_mwf070h0_2",
+      "title": "调研关键子目录文件规模与代表文件",
+      "description": "对 D:\\code\\hebaoCoder 下最重的几个子目录（先聚焦 backend_handoff，再视情况覆盖其他）统计文件规模：各子目录文件总数、总体积大小、代表性大文件（前缀清单+大小）。交付：目录名 + 文件数 + 体积 + 大文件清单，结构化文本回执给 lead。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794575964708,
+      "updatedAt": 1794575964708
+    }
+  ]
+}

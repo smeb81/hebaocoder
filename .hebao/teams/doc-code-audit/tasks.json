@@ -1,0 +1,37 @@
+{
+  "tasks": [
+    {
+      "id": "task_mwfqk2lv_1",
+      "title": "scout 盘点 backend_handoff 文档与代码结构",
+      "description": "盘点 D:\\code\\hebaoCoder\\backend_handoff 交付包：提取 README.md 各章节主题、涉及的项目/模块/文件，标注各文档/模块的最后修改时间，产出索引。交付物：一份结构化索引（markdown，含主题→章节/模块→文件路径→修改时间 四列映射）。结论先行。",
+      "status": "done",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794620244019,
+      "updatedAt": 1794620319168,
+      "assignee": "scout",
+      "notes": "已完成盘点：README 10 章全部提取，顶层模块与关键文件 mtime 已核实。"
+    },
+    {
+      "id": "task_mwfqk2lx_2",
+      "title": "note-auditor 核对 README 与代码一致性",
+      "description": "逐个核对 backend_handoff/README.md 里描述的目录结构、依赖版本、配置项、能力边界，与该包实际代码（program/run_pipeline.py、model/、inputs/、expected/ 等）是否一致。每条核出一条状态：ok / deprecated（过时）/ missing（描述缺失实际没有）。不一致项必须引原文（README 章节/行号原文）+ 实际代码行（文件:行）。交付物：逐条核对表（markdown 或 CSV）。结论先行，只回传结论与证据路径。",
+      "status": "in_progress",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794620244021,
+      "updatedAt": 1794620324486,
+      "assignee": "note-auditor"
+    },
+    {
+      "id": "task_mwfqk2lz_3",
+      "title": "chart-reporter 汇总审计结果出图",
+      "description": "汇总 note-auditor 的逐条核对结果，产出两张 ECharts 图（经 render 工具）：①「笔记×状态(ok/deprecated/missing)」堆叠柱状图；②按主题分组的横向条形图（每组笔记数）。数据全部内联进 option，caption 写结论性一句话。交付物：渲染图 + 汇总数据表。",
+      "status": "ready",
+      "dependsOn": [],
+      "createdBy": "lead",
+      "createdAt": 1794620244023,
+      "updatedAt": 1794620244023
+    }
+  ]
+}
