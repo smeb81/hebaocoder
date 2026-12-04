@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据看板 · 趋势分析</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📊 数据看板</h1>
+    <div class="controls">
+      <label for="dimension-select">分组维度</label>
+      <select id="dimension-select">
+        <option value="category">category（类别）</option>
+      </select>
+      <button id="refresh-btn" type="button">刷新数据</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 汇总卡片 -->
+    <section class="cards" id="cards">
+      <div class="card"><div class="card-label">记录总数</div><div class="card-value" id="v-count">—</div></div>
+      <div class="card"><div class="card-label">数值合计</div><div class="card-value" id="v-sum">—</div></div>
+      <div class="card"><div class="card-label">平均值</div><div class="card-value" id="v-avg">—</div></div>
+      <div class="card"><div class="card-label">极值区间</div><div class="card-value" id="v-range">—</div></div>
+    </section>
+
+    <!-- 趋势折线图 -->
+    <section class="panel">
+      <h2>每日趋势（按日求和）</h2>
+      <div class="chart-wrap">
+        <canvas id="trend-chart" width="900" height="360"></canvas>
+        <div class="chart-empty" id="trend-empty" hidden>暂无数据</div>
+      </div>
+    </section>
+
+    <!-- 维度分组柱状图 -->
+    <section class="panel">
+      <h2>按维度分组合计</h2>
+      <div class="chart-wrap">
+        <canvas id="dim-chart" width="900" height="300"></canvas>
+        <div class="chart-empty" id="dim-empty" hidden>暂无数据</div>
+      </div>
+    </section>
+
+    <p class="footnote">数据来源：<code>/api/stats</code> 实时接口（本看板内置演示数据集）。</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

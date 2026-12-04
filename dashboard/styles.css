@@ -1,0 +1,195 @@
+/* styles.css —— 数据看板深色主题样式（零依赖，与 server.mjs 风格一致） */
+
+/* ---------- 全局 ---------- */
+:root {
+  --bg: #0f172a;          /* 页面底色 */
+  --panel-bg: #1e293b;    /* 面板底色 */
+  --card-bg: #16213a;     /* 卡片底色 */
+  --border: #2d3a52;      /* 边框 */
+  --text: #e2e8f0;        /* 主文字 */
+  --text-dim: #94a3b8;    /* 次要文字 */
+  --accent: #38bdf8;      /* 强调蓝 */
+  --accent-2: #818cf8;    /* 次强调紫 */
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---------- 顶部栏 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 控制区（维度下拉 + 刷新按钮） ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+#dimension-select {
+  background: var(--panel-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#dimension-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#refresh-btn {
+  background: var(--accent);
+  color: #0f172a;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+#refresh-btn:hover {
+  filter: brightness(1.1);
+}
+
+#refresh-btn:active {
+  filter: brightness(0.9);
+}
+
+/* ---------- 主内容区 ---------- */
+main#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+/* ---------- 汇总卡片区 ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  text-align: center;
+}
+
+.card-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.card-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+/* ---------- 面板 ---------- */
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- 图表容器 ---------- */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto; /* 小屏可横向滚动查看完整图表 */
+}
+
+.chart-wrap canvas {
+  display: block;
+  max-width: 100%;
+  height: auto; /* 保持比例适应容器宽度 */
+}
+
+/* ---------- 空态占位 ---------- */
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  color: var(--text-dim);
+  font-size: 14px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.chart-empty[hidden] {
+  display: none;
+}
+
+/* ---------- 页脚 ---------- */
+.footnote {
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.footnote code {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--accent-2);
+}
