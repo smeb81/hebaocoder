@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b1c"/>
+      <stop offset="0.45" stop-color="#122043"/>
+      <stop offset="0.78" stop-color="#1e3259"/>
+      <stop offset="1" stop-color="#2c4670"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fdf6d4" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#d8dcb0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d8dcb0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2032"/>
+      <stop offset="1" stop-color="#0d111b"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pouchG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7c274"/>
+      <stop offset="1" stop-color="#e59a42"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- ===== 夜空 ===== -->
+  <rect width="640" height="480" fill="url(#sky)"/>
+
+  <!-- 银河薄雾 -->
+  <ellipse cx="330" cy="70" rx="300" ry="60" fill="#8fa6d8" opacity="0.05" transform="rotate(-12 330 70)" filter="url(#soft)"/>
+
+  <!-- 星星 -->
+  <g>
+    <circle cx="563.5" cy="11.2" r="1.1" fill="#ffffff" opacity="0.57"><animate attributeName="opacity" values="0.57;0.14;0.57" dur="3.07s" repeatCount="indefinite"/></circle>
+    <circle cx="347.8" cy="90.9" r="2.0" fill="#ffffff" opacity="0.64"><animate attributeName="opacity" values="0.64;0.16;0.64" dur="3.39s" repeatCount="indefinite"/></circle>
+    <circle cx="282.3" cy="185.3" r="1.2" fill="#ffffff" opacity="0.22"><animate attributeName="opacity" values="0.22;0.06;0.22" dur="3.06s" repeatCount="indefinite"/></circle>
+    <circle cx="356.8" cy="140.5" r="1.3" fill="#ffffff" opacity="0.41"><animate attributeName="opacity" values="0.41;0.10;0.41" dur="2.3s" repeatCount="indefinite"/></circle>
+    <circle cx="489.1" cy="115.4" r="0.8" fill="#ffffff" opacity="0.61"><animate attributeName="opacity" values="0.61;0.15;0.61" dur="4.77s" repeatCount="indefinite"/></circle>
+    <circle cx="368.5" cy="41.6" r="1.9" fill="#ffffff" opacity="0.56"><animate attributeName="opacity" values="0.56;0.14;0.56" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="555.9" cy="228.7" r="0.6" fill="#ffffff" opacity="0.17"><animate attributeName="opacity" values="0.17;0.04;0.17" dur="4.59s" repeatCount="indefinite"/></circle>
+    <circle cx="117.9" cy="187.4" r="1.6" fill="#ffffff" opacity="0.33"><animate attributeName="opacity" values="0.33;0.08;0.33" dur="3.11s" repeatCount="indefinite"/></circle>
+    <circle cx="103.1" cy="183.6" r="1.3" fill="#ffffff" opacity="0.34"><animate attributeName="opacity" values="0.34;0.09;0.34" dur="3.91s" repeatCount="indefinite"/></circle>
+    <circle cx="26.6" cy="141.4" r="1.5" fill="#ffffff" opacity="0.52"><animate attributeName="opacity" values="0.52;0.13;0.52" dur="3.37s" repeatCount="indefinite"/></circle>
+    <circle cx="52.7" cy="0.9" r="1.7" fill="#ffffff" opacity="0.79"><animate attributeName="opacity" values="0.79;0.20;0.79" dur="4.47s" repeatCount="indefinite"/></circle>
+    <circle cx="143.0" cy="97.5" r="0.9" fill="#ffffff" opacity="0.54"><animate attributeName="opacity" values="0.54;0.14;0.54" dur="4.9s" repeatCount="indefinite"/></circle>
+    <circle cx="446.8" cy="74.3" r="0.8" fill="#ffffff" opacity="0.57"><animate attributeName="opacity" values="0.57;0.14;0.57" dur="2.67s" repeatCount="indefinite"/></circle>
+    <circle cx="353.1" cy="41.9" r="0.9" fill="#ffffff" opacity="0.57"><animate attributeName="opacity" values="0.57;0.14;0.57" dur="3.04s" repeatCount="indefinite"/></circle>
+    <circle cx="440.8" cy="51.6" r="0.8" fill="#ffffff" opacity="0.71"><animate attributeName="opacity" values="0.71;0.18;0.71" dur="2.72s" repeatCount="indefinite"/></circle>
+    <circle cx="370.7" cy="31.7" r="1.3" fill="#ffffff" opacity="0.82"><animate attributeName="opacity" values="0.82;0.20;0.82" dur="2.91s" repeatCount="indefinite"/></circle>
+    <circle cx="341.3" cy="220.8" r="1.5" fill="#ffffff" opacity="0.22"><animate attributeName="opacity" values="0.22;0.06;0.22" dur="4.73s" repeatCount="indefinite"/></circle>
+    <circle cx="315.0" cy="45.1" r="0.9" fill="#ffffff" opacity="0.58"><animate attributeName="opacity" values="0.58;0.14;0.58" dur="4.22s" repeatCount="indefinite"/></circle>
+    <circle cx="395.6" cy="9.5" r="2.2" fill="#ffffff" opacity="0.84"><animate attributeName="opacity" values="0.84;0.21;0.84" dur="3.55s" repeatCount="indefinite"/></circle>
+    <circle cx="624.1" cy="207.9" r="0.8" fill="#ffffff" opacity="0.18"><animate attributeName="opacity" values="0.18;0.04;0.18" dur="4.49s" repeatCount="indefinite"/></circle>
+    <circle cx="495.8" cy="167.4" r="1.5" fill="#ffffff" opacity="0.23"><animate attributeName="opacity" values="0.23;0.06;0.23" dur="2.36s" repeatCount="indefinite"/></circle>
+    <circle cx="194.2" cy="105.6" r="1.9" fill="#ffffff" opacity="0.62"><animate attributeName="opacity" values="0.62;0.16;0.62" dur="2.25s" repeatCount="indefinite"/></circle>
+    <circle cx="500.6" cy="164.1" r="0.8" fill="#ffffff" opacity="0.41"><animate attributeName="opacity" values="0.41;0.10;0.41" dur="3.11s" repeatCount="indefinite"/></circle>
+    <circle cx="310.1" cy="145.9" r="1.7" fill="#ffffff" opacity="0.41"><animate attributeName="opacity" values="0.41;0.10;0.41" dur="4.63s" repeatCount="indefinite"/></circle>
+    <circle cx="188.1" cy="125.2" r="0.6" fill="#ffffff" opacity="0.29"><animate attributeName="opacity" values="0.29;0.07;0.29" dur="2.54s" repeatCount="indefinite"/></circle>
+    <circle cx="251.7" cy="73.3" r="1.9" fill="#ffffff" opacity="0.61"><animate attributeName="opacity" values="0.61;0.15;0.61" dur="2.69s" repeatCount="indefinite"/></circle>
+    <circle cx="205.4" cy="77.2" r="1.4" fill="#ffffff" opacity="0.49"><animate attributeName="opacity" values="0.49;0.12;0.49" dur="4.99s" repeatCount="indefinite"/></circle>
+    <circle cx="189.2" cy="153.0" r="1.0" fill="#ffffff" opacity="0.37"><animate attributeName="opacity" values="0.37;0.09;0.37" dur="4.55s" repeatCount="indefinite"/></circle>
+    <circle cx="433.3" cy="222.1" r="0.8" fill="#ffffff" opacity="0.16"><animate attributeName="opacity" values="0.16;0.04;0.16" dur="3.64s" repeatCount="indefinite"/></circle>
+    <circle cx="458.4" cy="226.3" r="0.9" fill="#ffffff" opacity="0.24"><animate attributeName="opacity" values="0.24;0.06;0.24" dur="3.49s" repeatCount="indefinite"/></circle>
+    <circle cx="269.8" cy="3.5" r="1.2" fill="#ffffff" opacity="0.97"><animate attributeName="opacity" values="0.97;0.24;0.97" dur="4.95s" repeatCount="indefinite"/></circle>
+    <circle cx="597.5" cy="244.4" r="0.8" fill="#ffffff" opacity="0.17"><animate attributeName="opacity" values="0.17;0.04;0.17" dur="4.63s" repeatCount="indefinite"/></circle>
+    <circle cx="320.0" cy="1.3" r="2.1" fill="#ffffff" opacity="0.75"><animate attributeName="opacity" values="0.75;0.19;0.75" dur="3.62s" repeatCount="indefinite"/></circle>
+    <circle cx="201.8" cy="188.1" r="1.2" fill="#ffffff" opacity="0.21"><animate attributeName="opacity" values="0.21;0.05;0.21" dur="4.33s" repeatCount="indefinite"/></circle>
+    <circle cx="420.2" cy="159.3" r="1.7" fill="#ffffff" opacity="0.38"><animate attributeName="opacity" values="0.38;0.09;0.38" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="549.7" cy="99.2" r="0.9" fill="#ffffff" opacity="0.54"><animate attributeName="opacity" values="0.54;0.14;0.54" dur="3.31s" repeatCount="indefinite"/></circle>
+    <circle cx="147.9" cy="71.5" r="0.9" fill="#ffffff" opacity="0.55"><animate attributeName="opacity" values="0.55;0.14;0.55" dur="4.28s" repeatCount="indefinite"/></circle>
+    <circle cx="435.3" cy="21.7" r="2.1" fill="#ffffff" opacity="0.71"><animate attributeName="opacity" values="0.71;0.18;0.71" dur="4.94s" repeatCount="indefinite"/></circle>
+    <circle cx="118.2" cy="177.3" r="1.4" fill="#ffffff" opacity="0.41"><animate attributeName="opacity" values="0.41;0.10;0.41" dur="4.44s" repeatCount="indefinite"/></circle>
+    <circle cx="429.3" cy="95.6" r="0.7" fill="#ffffff" opacity="0.53"><animate attributeName="opacity" values="0.53;0.13;0.53" dur="2.72s" repeatCount="indefinite"/></circle>
+    <circle cx="292.3" cy="184.0" r="1.5" fill="#ffffff" opacity="0.26"><animate attributeName="opacity" values="0.26;0.07;0.26" dur="3.34s" repeatCount="indefinite"/></circle>
+    <circle cx="449.5" cy="117.8" r="1.7" fill="#ffffff" opacity="0.45"><animate attributeName="opacity" values="0.45;0.11;0.45" dur="3.88s" repeatCount="indefinite"/></circle>
+    <circle cx="492.7" cy="19.3" r="2.2" fill="#ffffff" opacity="0.87"><animate attributeName="opacity" values="0.87;0.22;0.87" dur="3.18s" repeatCount="indefinite"/></circle>
+    <circle cx="600.5" cy="142.6" r="1.8" fill="#ffffff" opacity="0.47"><animate attributeName="opacity" values="0.47;0.12;0.47" dur="4.04s" repeatCount="indefinite"/></circle>
+    <circle cx="48.1" cy="159.5" r="0.8" fill="#ffffff" opacity="0.25"><animate attributeName="opacity" values="0.25;0.06;0.25" dur="2.72s" repeatCount="indefinite"/></circle>
+    <circle cx="609.1" cy="2.8" r="1.7" fill="#ffffff" opacity="0.73"><animate attributeName="opacity" values="0.73;0.18;0.73" dur="3.03s" repeatCount="indefinite"/></circle>
+    <circle cx="515.8" cy="222.4" r="1.4" fill="#ffffff" opacity="0.16"><animate attributeName="opacity" values="0.16;0.04;0.16" dur="3.09s" repeatCount="indefinite"/></circle>
+    <circle cx="584.1" cy="204.4" r="0.8" fill="#ffffff" opacity="0.30"><animate attributeName="opacity" values="0.30;0.07;0.30" dur="3.15s" repeatCount="indefinite"/></circle>
+    <circle cx="204.8" cy="47.7" r="1.1" fill="#ffffff" opacity="0.59"><animate attributeName="opacity" values="0.59;0.15;0.59" dur="4.96s" repeatCount="indefinite"/></circle>
+    <circle cx="380.2" cy="158.7" r="1.3" fill="#ffffff" opacity="0.30"><animate attributeName="opacity" values="0.30;0.08;0.30" dur="4.47s" repeatCount="indefinite"/></circle>
+    <circle cx="76.8" cy="61.2" r="0.8" fill="#ffffff" opacity="0.59"><animate attributeName="opacity" values="0.59;0.15;0.59" dur="2.71s" repeatCount="indefinite"/></circle>
+    <circle cx="357.8" cy="38.8" r="1.7" fill="#ffffff" opacity="0.77"><animate attributeName="opacity" values="0.77;0.19;0.77" dur="4.4s" repeatCount="indefinite"/></circle>
+    <circle cx="252.1" cy="130.7" r="1.1" fill="#ffffff" opacity="0.54"><animate attributeName="opacity" values="0.54;0.13;0.54" dur="2.68s" repeatCount="indefinite"/></circle>
+    <circle cx="235.9" cy="176.3" r="1.2" fill="#ffffff" opacity="0.24"><animate attributeName="opacity" values="0.24;0.06;0.24" dur="4.03s" repeatCount="indefinite"/></circle>
+    <circle cx="130.7" cy="48.8" r="0.8" fill="#ffffff" opacity="0.71"><animate attributeName="opacity" values="0.71;0.18;0.71" dur="2.99s" repeatCount="indefinite"/></circle>
+    <circle cx="627.6" cy="149.1" r="1.8" fill="#ffffff" opacity="0.49"><animate attributeName="opacity" values="0.49;0.12;0.49" dur="3.25s" repeatCount="indefinite"/></circle>
+    <circle cx="205.9" cy="56.7" r="1.0" fill="#ffffff" opacity="0.67"><animate attributeName="opacity" values="0.67;0.17;0.67" dur="4.55s" repeatCount="indefinite"/></circle>
+    <circle cx="430.4" cy="121.2" r="0.9" fill="#ffffff" opacity="0.50"><animate attributeName="opacity" values="0.50;0.12;0.50" dur="4.74s" repeatCount="indefinite"/></circle>
+    <circle cx="435.0" cy="22.4" r="1.3" fill="#ffffff" opacity="0.85"><animate attributeName="opacity" values="0.85;0.21;0.85" dur="2.82s" repeatCount="indefinite"/></circle>
+    <circle cx="14.0" cy="145.2" r="1.6" fill="#ffffff" opacity="0.33"><animate attributeName="opacity" values="0.33;0.08;0.33" dur="4.16s" repeatCount="indefinite"/></circle>
+    <circle cx="501.2" cy="205.2" r="1.5" fill="#ffffff" opacity="0.25"><animate attributeName="opacity" values="0.25;0.06;0.25" dur="2.68s" repeatCount="indefinite"/></circle>
+    <circle cx="150.5" cy="123.9" r="1.4" fill="#ffffff" opacity="0.42"><animate attributeName="opacity" values="0.42;0.10;0.42" dur="3.42s" repeatCount="indefinite"/></circle>
+    <circle cx="40.1" cy="209.1" r="0.6" fill="#ffffff" opacity="0.29"><animate attributeName="opacity" values="0.29;0.07;0.29" dur="4.11s" repeatCount="indefinite"/></circle>
+    <circle cx="490.5" cy="166.9" r="0.9" fill="#ffffff" opacity="0.23"><animate attributeName="opacity" values="0.23;0.06;0.23" dur="3.52s" repeatCount="indefinite"/></circle>
+    <circle cx="628.4" cy="177.9" r="0.7" fill="#ffffff" opacity="0.21"><animate attributeName="opacity" values="0.21;0.05;0.21" dur="2.67s" repeatCount="indefinite"/></circle>
+    <circle cx="107.7" cy="89.8" r="2.0" fill="#ffffff" opacity="0.65"><animate attributeName="opacity" values="0.65;0.16;0.65" dur="4.84s" repeatCount="indefinite"/></circle>
+    <circle cx="505.5" cy="82.8" r="1.4" fill="#ffffff" opacity="0.47"><animate attributeName="opacity" values="0.47;0.12;0.47" dur="3.11s" repeatCount="indefinite"/></circle>
+    <circle cx="607.9" cy="200.9" r="1.2" fill="#ffffff" opacity="0.21"><animate attributeName="opacity" values="0.21;0.05;0.21" dur="2.46s" repeatCount="indefinite"/></circle>
+    <circle cx="5.7" cy="145.3" r="1.0" fill="#ffffff" opacity="0.45"><animate attributeName="opacity" values="0.45;0.11;0.45" dur="4.46s" repeatCount="indefinite"/></circle>
+    <circle cx="8.1" cy="162.8" r="0.8" fill="#ffffff" opacity="0.27"><animate attributeName="opacity" values="0.27;0.07;0.27" dur="4.5s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- 月亮 -->
+  <circle cx="520" cy="86" r="86" fill="url(#moonGlow)"/>
+  <circle cx="520" cy="86" r="34" fill="#fbf2c4"/>
+  <circle cx="534" cy="78" r="28" fill="#122043" opacity="0.95"/>
+  <circle cx="520" cy="86" r="34" fill="#fbf2c4" opacity="0.14"/>
+
+  <!-- 飞行中的候鸟 -->
+  <g stroke="#22304f" stroke-width="2.2" fill="none" opacity="0.75" stroke-linecap="round">
+    <path d="M120 128 q6 -6 12 0 q6 -6 12 0"/>
+    <path d="M158 150 q5 -5 10 0 q5 -5 10 0"/>
+    <path d="M96 158 q4 -4 8 0 q4 -4 8 0"/>
+  </g>
+
+  <!-- ===== 城市天际线 ===== -->
+  <g>
+    <rect x="-10.0" y="184.0" width="31.2" height="78.0" fill="#16203a"/>
+    <rect x="27.5" y="186.4" width="39.5" height="75.6" fill="#16203a"/>
+    <rect x="80.7" y="199.2" width="39.7" height="62.8" fill="#16203a"/>
+    <rect x="124.6" y="197.9" width="38.4" height="64.1" fill="#16203a"/>
+    <rect x="169.5" y="214.6" width="25.1" height="47.4" fill="#16203a"/>
+    <rect x="206.4" y="210.1" width="31.5" height="51.9" fill="#16203a"/>
+    <rect x="250.3" y="211.7" width="25.5" height="50.3" fill="#16203a"/>
+    <rect x="289.5" y="198.2" width="39.2" height="63.8" fill="#16203a"/>
+    <rect x="333.6" y="218.5" width="39.1" height="43.5" fill="#16203a"/>
+    <rect x="385.5" y="223.1" width="24.5" height="38.9" fill="#16203a"/>
+    <rect x="419.3" y="190.2" width="48.5" height="71.8" fill="#16203a"/>
+    <rect x="474.6" y="216.9" width="49.5" height="45.1" fill="#16203a"/>
+    <rect x="537.0" y="216.8" width="38.0" height="45.2" fill="#16203a"/>
+    <rect x="581.0" y="194.4" width="36.3" height="67.6" fill="#16203a"/>
+    <rect x="629.4" y="199.7" width="40.8" height="62.3" fill="#16203a"/>
+    <rect x="-20.0" y="199.7" width="31.7" height="88.3" fill="#111a31"/>
+    <rect x="15.5" y="179.9" width="51.4" height="108.1" fill="#111a31"/>
+    <rect x="72.0" y="213.3" width="52.3" height="74.7" fill="#111a31"/>
+    <rect x="126.9" y="189.8" width="59.9" height="98.2" fill="#111a31"/>
+    <rect x="193.9" y="189.9" width="47.2" height="98.1" fill="#111a31"/>
+    <rect x="244.1" y="209.6" width="61.0" height="78.4" fill="#111a31"/>
+    <rect x="310.7" y="190.7" width="46.1" height="97.3" fill="#111a31"/>
+    <rect x="361.7" y="221.4" width="49.0" height="66.6" fill="#111a31"/>
+    <rect x="415.4" y="170.9" width="35.2" height="117.1" fill="#111a31"/>
+    <rect x="457.3" y="176.8" width="48.8" height="111.2" fill="#111a31"/>
+    <rect x="514.0" y="169.5" width="34.0" height="118.5" fill="#111a31"/>
+    <rect x="550.2" y="160.4" width="41.3" height="127.6" fill="#111a31"/>
+    <rect x="599.7" y="227.0" width="43.6" height="61.0" fill="#111a31"/>
+    <rect x="647.4" y="211.5" width="45.0" height="76.5" fill="#111a31"/>
+    <rect x="-12.0" y="225.7" width="4" height="5" fill="#f7d154" opacity="0.89"/>
+    <rect x="-12.0" y="253.7" width="4" height="5" fill="#f7d154" opacity="0.69"/>
+    <rect x="35.5" y="247.9" width="4" height="5" fill="#f7d154" opacity="0.89"/>
+    <rect x="47.5" y="205.9" width="4" height="5" fill="#f7d154" opacity="0.59"/>
+    <rect x="47.5" y="219.9" width="4" height="5" fill="#f7d154" opacity="0.82"/>
+    <rect x="80.0" y="239.3" width="4" height="5" fill="#f7d154" opacity="0.78"/>
+    <rect x="80.0" y="253.3" width="4" height="5" fill="#f7d154" opacity="0.93"/>
+    <rect x="92.0" y="225.3" width="4" height="5" fill="#f7d154" opacity="0.54"/>
+    <rect x="104.0" y="239.3" width="4" height="5" fill="#f7d154" opacity="0.98"/>
+    <rect x="134.9" y="201.8" width="4" height="5" fill="#f7d154" opacity="0.52"/>
+    <rect x="146.9" y="215.8" width="4" height="5" fill="#f7d154" opacity="0.94"/>
+    <rect x="146.9" y="257.8" width="4" height="5" fill="#f7d154" opacity="0.47"/>
+    <rect x="170.9" y="215.8" width="4" height="5" fill="#f7d154" opacity="0.79"/>
+    <rect x="201.9" y="229.9" width="4" height="5" fill="#f7d154" opacity="0.84"/>
+    <rect x="213.9" y="215.9" width="4" height="5" fill="#f7d154" opacity="0.86"/>
+    <rect x="225.9" y="201.9" width="4" height="5" fill="#f7d154" opacity="0.52"/>
+    <rect x="225.9" y="215.9" width="4" height="5" fill="#f7d154" opacity="0.51"/>
+    <rect x="225.9" y="243.9" width="4" height="5" fill="#f7d154" opacity="0.59"/>
+    <rect x="252.1" y="221.6" width="4" height="5" fill="#f7d154" opacity="0.58"/>
+    <rect x="252.1" y="249.6" width="4" height="5" fill="#f7d154" opacity="0.54"/>
+    <rect x="264.1" y="263.6" width="4" height="5" fill="#f7d154" opacity="0.93"/>
+    <rect x="276.1" y="249.6" width="4" height="5" fill="#f7d154" opacity="0.73"/>
+    <rect x="288.1" y="221.6" width="4" height="5" fill="#f7d154" opacity="0.81"/>
+    <rect x="318.7" y="230.7" width="4" height="5" fill="#f7d154" opacity="0.98"/>
+    <rect x="342.7" y="230.7" width="4" height="5" fill="#f7d154" opacity="0.52"/>
+    <rect x="381.7" y="261.4" width="4" height="5" fill="#f7d154" opacity="0.82"/>
+    <rect x="423.4" y="210.9" width="4" height="5" fill="#f7d154" opacity="0.47"/>
+    <rect x="423.4" y="224.9" width="4" height="5" fill="#f7d154" opacity="0.57"/>
+    <rect x="435.4" y="252.9" width="4" height="5" fill="#f7d154" opacity="0.53"/>
+    <rect x="465.3" y="230.8" width="4" height="5" fill="#f7d154" opacity="0.94"/>
+    <rect x="465.3" y="244.8" width="4" height="5" fill="#f7d154" opacity="0.79"/>
+    <rect x="489.3" y="188.8" width="4" height="5" fill="#f7d154" opacity="0.95"/>
+    <rect x="489.3" y="202.8" width="4" height="5" fill="#f7d154" opacity="0.55"/>
+    <rect x="522.0" y="181.5" width="4" height="5" fill="#f7d154" opacity="0.63"/>
+    <rect x="522.0" y="195.5" width="4" height="5" fill="#f7d154" opacity="0.57"/>
+    <rect x="534.0" y="237.5" width="4" height="5" fill="#f7d154" opacity="0.68"/>
+    <rect x="558.2" y="186.4" width="4" height="5" fill="#f7d154" opacity="0.82"/>
+    <rect x="558.2" y="200.4" width="4" height="5" fill="#f7d154" opacity="0.71"/>
+    <rect x="558.2" y="214.4" width="4" height="5" fill="#f7d154" opacity="0.78"/>
+    <rect x="558.2" y="256.4" width="4" height="5" fill="#f7d154" opacity="0.93"/>
+    <rect x="570.2" y="200.4" width="4" height="5" fill="#f7d154" opacity="0.79"/>
+    <rect x="582.2" y="186.4" width="4" height="5" fill="#f7d154" opacity="0.60"/>
+    <rect x="582.2" y="200.4" width="4" height="5" fill="#f7d154" opacity="0.94"/>
+    <rect x="582.2" y="228.4" width="4" height="5" fill="#f7d154" opacity="0.89"/>
+    <rect x="619.7" y="239.0" width="4" height="5" fill="#f7d154" opacity="0.80"/>
+    <rect x="655.4" y="223.5" width="4" height="5" fill="#f7d154" opacity="0.77"/>
+    <rect x="655.4" y="251.5" width="4" height="5" fill="#f7d154" opacity="0.85"/>
+    <rect x="667.4" y="223.5" width="4" height="5" fill="#f7d154" opacity="0.59"/>
+    <rect x="667.4" y="251.5" width="4" height="5" fill="#f7d154" opacity="0.99"/>
+  </g>
+
+  <!-- 路灯 -->
+  <g>
+    <rect x="586" y="150" width="4" height="130" fill="#1b2438"/>
+    <path d="M588 150 q26 0 30 26" fill="none" stroke="#1b2438" stroke-width="4"/>
+    <circle cx="620" cy="180" r="34" fill="url(#lampGlow)"/>
+    <circle cx="620" cy="180" r="5" fill="#ffefb8"/>
+  </g>
+
+  <!-- ===== 路面 ===== -->
+  <rect x="0" y="276" width="640" height="204" fill="url(#road)"/>
+  <rect x="0" y="274" width="640" height="3" fill="#39415a"/>
+  <!-- 路面反光 -->
+  <ellipse cx="470" cy="430" rx="140" ry="26" fill="#ffe9a0" opacity="0.10"/>
+  <!-- 车道虚线（带透视） -->
+  <g fill="#c9cda8" opacity="0.65">
+    <rect x="6" y="452" width="74" height="4" rx="2"/>
+    <rect x="112" y="452" width="74" height="4" rx="2"/>
+    <rect x="218" y="452" width="74" height="4" rx="2"/>
+    <rect x="324" y="452" width="74" height="4" rx="2"/>
+    <rect x="430" y="452" width="74" height="4" rx="2"/>
+    <rect x="536" y="452" width="74" height="4" rx="2"/>
+  </g>
+  <g fill="#c9cda8" opacity="0.22">
+    <rect x="60" y="352" width="46" height="2.5" rx="1.2"/>
+    <rect x="200" y="352" width="46" height="2.5" rx="1.2"/>
+    <rect x="340" y="352" width="46" height="2.5" rx="1.2"/>
+    <rect x="480" y="352" width="46" height="2.5" rx="1.2"/>
+  </g>
+
+  <!-- ===== 车灯光锥 ===== -->
+  <path d="M447 330 L640 300 L640 412 L447 348 Z" fill="url(#beam)"/>
+
+  <!-- ===== 自行车 ===== -->
+  
+    <g>
+      <circle cx="252" cy="400" r="48" fill="none" stroke="#2b3140" stroke-width="11"/>
+      <circle cx="252" cy="400" r="42" fill="none" stroke="#b7c2d4" stroke-width="2.5" opacity="0.9"/>
+      <g stroke="#6a7590" stroke-width="1.6" opacity="0.85">
+        <animateTransform attributeName="transform" type="rotate" from="0 252 400" to="360 252 400" dur="0.8s" repeatCount="indefinite"/>
+        <line x1="212" y1="400" x2="292" y2="400"/>
+        <line x1="252" y1="360" x2="252" y2="440"/>
+        <line x1="217.4" y1="365.4" x2="286.6" y2="434.6"/>
+        <line x1="286.6" y1="365.4" x2="217.4" y2="434.6"/>
+      </g>
+      <circle cx="252" cy="400" r="5" fill="#b7c2d4"/>
+    </g>
+  
+    <g>
+      <circle cx="452" cy="400" r="48" fill="none" stroke="#2b3140" stroke-width="11"/>
+      <circle cx="452" cy="400" r="42" fill="none" stroke="#b7c2d4" stroke-width="2.5" opacity="0.9"/>
+      <g stroke="#6a7590" stroke-width="1.6" opacity="0.85">
+        <animateTransform attributeName="transform" type="rotate" from="0 452 400" to="360 452 400" dur="0.8s" repeatCount="indefinite"/>
+        <line x1="412" y1="400" x2="492" y2="400"/>
+        <line x1="452" y1="360" x2="452" y2="440"/>
+        <line x1="417.4" y1="365.4" x2="486.6" y2="434.6"/>
+        <line x1="486.6" y1="365.4" x2="417.4" y2="434.6"/>
+      </g>
+      <circle cx="452" cy="400" r="5" fill="#b7c2d4"/>
+    </g>
+
+  <!-- 链条 -->
+  <g stroke="#5c6678" stroke-width="2.2" fill="none" opacity="0.9">
+    <path d="M252 400 L352 386 M252 400 L352 418"/>
+  </g>
+  <circle cx="352" cy="402" r="13" fill="none" stroke="#b7c2d4" stroke-width="3"/>
+  <circle cx="352" cy="402" r="5" fill="#b7c2d4"/>
+
+  <!-- 车架 -->
+  <g stroke="#b7c2d4" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="302" y1="330" x2="352" y2="402"/>
+    <line x1="302" y1="330" x2="440" y2="318"/>
+    <line x1="352" y1="402" x2="436" y2="336"/>
+    <line x1="302" y1="330" x2="252" y2="400"/>
+    <line x1="352" y1="402" x2="252" y2="400"/>
+  </g>
+  <!-- 前叉 -->
+  <line x1="436" y1="336" x2="452" y2="400" stroke="#b7c2d4" stroke-width="6" stroke-linecap="round"/>
+  <!-- 车把 -->
+  <g stroke="#b7c2d4" stroke-width="6" fill="none" stroke-linecap="round">
+    <line x1="440" y1="318" x2="448" y2="298"/>
+    <path d="M448 298 q16 -4 20 8"/>
+  </g>
+  <circle cx="469" cy="308" r="6" fill="#2c3547" stroke="#b7c2d4" stroke-width="2"/>
+  <!-- 车灯 -->
+  <rect x="450" y="322" width="14" height="11" rx="4" fill="#3a4459" stroke="#b7c2d4" stroke-width="1.5"/>
+  <circle cx="464" cy="327" r="4" fill="#fff6c9"/>
+  <!-- 车座 -->
+  <path d="M282 328 q10 -12 30 -8 l6 6 q-18 4 -36 -1 z" fill="#d9dfe8"/>
+  <!-- 尾灯 -->
+  <circle cx="248" cy="382" r="3.5" fill="#e2564c" opacity="0.95"/>
+
+  <!-- ===== 鹈鹕 ===== -->
+  <!-- 尾羽 -->
+  <path d="M258 300 q-34 -10 -46 2 q22 10 44 16 z" fill="#e3dcc9"/>
+  <path d="M258 306 q-30 -2 -40 8 q20 8 40 10 z" fill="#f7f3e7" opacity="0.8"/>
+
+  <!-- 身体（略前倾） -->
+  <ellipse cx="308" cy="288" rx="60" ry="42" fill="#f7f3e7" transform="rotate(-8 308 288)"/>
+  <!-- 腹部阴影 -->
+  <path d="M262 306 q46 26 96 2 q-14 30 -50 30 q-32 0 -46 -32 z" fill="#e3dcc9" opacity="0.55"/>
+
+  <!-- 后腿（远侧，颜色更深） -->
+  <g stroke="#e3dcc9" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M300 318 L352 402">
+      <animate attributeName="d" dur="1.4s" repeatCount="indefinite"
+        values="M300 318 L352 402; M300 318 L344 380; M300 318 L352 376; M300 318 L360 380; M300 318 L352 402"/>
+    </path>
+    <path d="M352 402 l-9 6" stroke-width="6"/>
+  </g>
+
+  <!-- 前腿（近侧） -->
+  <g stroke="#f7f3e7" stroke-width="7.5" stroke-linecap="round" fill="none">
+    <path d="M316 320 L352 402">
+      <animate attributeName="d" dur="1.4s" repeatCount="indefinite"
+        values="M316 320 L352 376; M316 320 L360 380; M316 320 L352 402; M316 320 L344 380; M316 320 L352 376"/>
+    </path>
+    <path d="M352 402 l-9 6" stroke-width="6.5"/>
+  </g>
+
+  <!-- 曲柄（随踏频旋转） -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 352 402" to="360 352 402" dur="1.4s" repeatCount="indefinite"/>
+    <line x1="352" y1="402" x2="352" y2="376" stroke="#b7c2d4" stroke-width="5" stroke-linecap="round"/>
+    <line x1="352" y1="402" x2="352" y2="428" stroke="#b7c2d4" stroke-width="5" stroke-linecap="round"/>
+    <rect x="343" y="424" width="18" height="6" rx="3" fill="#d9dfe8"/>
+    <rect x="343" y="372" width="18" height="6" rx="3" fill="#d9dfe8"/>
+  </g>
+
+  <!-- 脖子（S 形，粗描边） -->
+  <path d="M336 268 q30 -38 18 -70 q-10 -26 -34 -30" fill="none" stroke="#f7f3e7" stroke-width="30" stroke-linecap="round"/>
+  <path d="M336 268 q30 -38 18 -70 q-10 -26 -34 -30" fill="none" stroke="#e3dcc9" stroke-width="30" stroke-linecap="round" opacity="0.35" transform="translate(3,3)"/>
+
+  <!-- 头部 -->
+  <circle cx="318" cy="166" r="23" fill="#f7f3e7"/>
+  <!-- 头顶小羽冠 -->
+  <path d="M306 146 q-6 -14 2 -20 q4 8 10 12 z" fill="#e3dcc9"/>
+
+  <!-- 喙：上颌 -->
+  <path d="M336 158 q56 4 84 22 q10 6 2 8 q-46 -4 -86 -2 z" fill="#e8892b"/>
+  <!-- 喙：喉囊 -->
+  <path d="M338 182 q40 -2 82 4 q-6 26 -40 30 q-30 3 -44 -18 z" fill="url(#pouchG)"/>
+  <path d="M338 182 q40 -2 82 4" fill="none" stroke="#c9741f" stroke-width="2" opacity="0.8"/>
+  <!-- 喙尖 -->
+  <path d="M418 176 q14 6 6 12 q-8 2 -10 -4 z" fill="#d2761d"/>
+
+  <!-- 眼睛 + 眨眼 -->
+  <g>
+    <circle cx="330" cy="158" r="5.5" fill="#1d2739"/>
+    <circle cx="331.6" cy="156.4" r="1.8" fill="#ffffff"/>
+    <circle cx="330" cy="158" r="5.5" fill="#f2c9a0" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.95;0" keyTimes="0;0.92;0.96;1" dur="4.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 头盔 -->
+  <path d="M295 152 q2 -30 26 -32 q24 -2 28 24 q-27 -8 -54 8 z" fill="#4fa3d1"/>
+  <path d="M295 152 q27 -16 54 -8 l2 5 q-28 -6 -54 8 z" fill="#3b87ae"/>
+  <path d="M297 152 q-8 2 -6 8 q10 -2 18 -6 z" fill="#4fa3d1"/>
+  <path d="M318 122 q14 10 20 26" stroke="#8ec9e8" stroke-width="2.5" fill="none" opacity="0.85"/>
+
+  <!-- 翅膀：伸向车把 -->
+  <path d="M300 268 q40 -30 96 -2 q22 12 30 30 q-16 12 -34 4 q-46 -18 -92 -32 z" fill="#f7f3e7"/>
+  <path d="M300 268 q40 -30 96 -2 q22 12 30 30 q-16 12 -34 4 q-46 -18 -92 -32 z" fill="none" stroke="#e3dcc9" stroke-width="2"/>
+  <!-- 翼尖羽毛握把 -->
+  <g stroke="#e3dcc9" stroke-width="2.6" fill="#f7f3e7" stroke-linejoin="round">
+    <path d="M392 288 q18 10 22 26 q-12 6 -20 -4 z"/>
+    <path d="M404 292 q18 10 22 26 q-12 6 -20 -4 z" opacity="0.85"/>
+  </g>
+  <!-- 羽毛纹理 -->
+  <g stroke="#e3dcc9" stroke-width="2" fill="none" opacity="0.9">
+    <path d="M318 272 q16 6 30 16"/>
+    <path d="M330 266 q18 8 32 20"/>
+    <path d="M344 264 q18 10 30 22"/>
+  </g>
+
+  <!-- 围巾（向后飘） -->
+  <path fill="#c8504a" d="M348 186 q44 -6 70 12 q-16 6 -34 2 q22 12 12 24 q-26 -14 -50 -18 z">
+    <animate attributeName="d" dur="1.4s" repeatCount="indefinite"
+      values="M348 186 q44 -6 70 12 q-16 6 -34 2 q22 12 12 24 q-26 -14 -50 -18 z;
+              M348 186 q44 2 70 20 q-16 6 -34 2 q22 14 12 26 q-26 -14 -50 -20 z;
+              M348 186 q44 -6 70 12 q-16 6 -34 2 q22 12 12 24 q-26 -14 -50 -18 z"/>
+  </path>
+  <path d="M338 176 q14 6 16 16 q-12 2 -20 -6 z" fill="#c8504a"/>
+
+  <!-- 车铃 -->
+  <circle cx="452" cy="296" r="4" fill="#cbd4e2" opacity="0.9"/>
+
+  <!-- 萤火虫 / 光点 -->
+  <g fill="#ffe9a0">
+    <circle cx="96" cy="330" r="2.2" opacity="0.85"><animate attributeName="opacity" values="0.85;0.15;0.85" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="150" cy="372" r="1.8" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="560" cy="360" r="2.0" opacity="0.8"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="612" cy="420" r="1.6" opacity="0.6"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="3.9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- 签名 -->
+  <text x="24" y="458" font-size="12" fill="#6f7c96" letter-spacing="3">NIGHT RIDE</text>
+  <text x="24" y="474" font-size="9" fill="#4d586e" letter-spacing="2">pelican &amp; bicycle · vector</text>
+</svg>
