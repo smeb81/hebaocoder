@@ -31,3 +31,6 @@ archive/
 # ---- 工具运行时状态（hebao 自身元数据） ----
 .hebao/tmp/
 .hebao_tmp
+# ---- 数据包（用户确认暂不处理，不入库） ----
+reserve_knn5_backend_20261202/
+reserve_knn5_backend_20261202.zip
