@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>跑跑卡丁车 · 3D 街机版</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;
+    font-family:"Microsoft YaHei",system-ui,sans-serif;color:#fff;user-select:none}
+  #wrap{position:relative;height:100vh;display:flex;align-items:center;justify-content:center}
+  canvas{background:#87ceeb;box-shadow:0 0 40px rgba(0,0,0,.6);border-radius:8px}
+  #hud{position:absolute;left:50%;top:18px;transform:translateX(-50%);
+    display:flex;gap:14px;pointer-events:none}
+  .pill{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:6px 16px;font-size:14px;letter-spacing:1px}
+  #help{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    font-size:12px;color:rgba(255,255,255,.85);background:rgba(10,16,40,.6);
+    border-radius:8px;padding:6px 14px;pointer-events:none}
+  #big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;background:rgba(5,8,20,.72);cursor:pointer}
+  #big h1{font-size:44px;margin:0 0 8px;text-shadow:0 4px 12px #000}
+  #big p{margin:4px;font-size:16px;color:#cfe3ff}
+  #best{color:#ffd76a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv" width="960" height="540"></canvas>
+  <div id="hud">
+    <div class="pill">时速 <b id="spd">0</b> km/h</div>
+    <div class="pill">圈数 <b id="lap">0</b>/3</div>
+    <div class="pill">单圈 <b id="time">--</b></div>
+    <div class="pill">名次 <b id="pos">-</b></div>
+  </div>
+  <div id="help">↑/W 加速　↓/S 刹车　←→/AD 转向　Shift 氮气　R 重开 · 冲出赛道会掉速</div>
+  <div id="big">
+    <h1>跑跑卡丁车</h1>
+    <p>点击或按任意键开始 · 跑完 3 圈</p>
+    <p id="best"></p>
+  </div>
+</div>
+<script>
+"use strict";
+// ============ 基础 ============
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const segLen = 200;                 // 每段路长
+const roadW  = 2200;                // 半路宽
+const drawDist = 160;               // 前方绘制段数
+const camH = 1000, camDepth = 1/Math.tan((70/2)*Math.PI/180);
+const centrif = 0.28;               // 弯道离心力
+let segs = [], trackLen = 0;
+
+function addSeg(curve){
+  const n = segs.length;
+  segs.push({ i:n, curve, y1:0, y2:0,
+    color: Math.floor(n/4)%2 ? 'dark':'light' });
+}
+function buildTrack(){
+  segs = [];
+  addRoad(60,0); addRoad(80,3); addRoad(40,-2); addRoad(70,0);
+  addRoad(60,-4); addRoad(40,2); addRoad(90,0); addRoad(50,4);
+  addRoad(60,-3); addRoad(40,0); addRoad(70,-2); addRoad(50,0);
+  // 终点线段标记
+  segs[2].finish = true;
+  trackLen = segs.length*segLen;
+}
+function addRoad(n, curve){
+  for(let k=0;k<n;k++) addSeg(curve);
+}
+
+// ============ 状态 ============
+const keys = {};
+let started=false, finished=false;
+let pos=0, playerX=0, speed=0, maxSpeed=segLen*6.2;
+let lap=0, lapStart=0, lapTime=0, lastLap=0, bestLap=+localStorage.getItem('kartBest')||0;
+let crossed=false, posPx=playerX;
+const cars=[
+  {z:segLen*30, x:-0.4, spd:0.55, color:'#e74c3c', lap:0, prev:0},
+  {z:segLen*70, x: 0.3, spd:0.60, color:'#f1c40f', lap:0, prev:0},
+  {z:segLen*110,x:-0.1, spd:0.52, color:'#9b59b6', lap:0, prev:0},
+  {z:segLen*150,x: 0.5, spd:0.58, color:'#2ecc71', lap:0, prev:0},
+];
+
+addEventListener('keydown', e=>{
+  keys[e.code]=true;
+  if(!started && (e.code.startsWith('Key')||e.code.startsWith('Arrow'))) begin();
+});
+addEventListener('keyup', e=>keys[e.code]=false);
+document.getElementById('big').addEventListener('click', begin);
+
+function begin(){
+  started=true; finished=false;
+  pos=0; playerX=0; speed=0; lap=0; crossed=false;
+  lapStart=performance.now(); lapTime=0; lastLap=0;
+  for(const c of cars){ c.z=Math.floor(Math.random()*trackLen); c.lap=0; c.prev=c.z; }
+  document.getElementById('big').style.display='none';
+  if(bestLap) document.getElementById('best').textContent='历史最佳单圈 '+fmt(bestLap);
+}
+function fmt(ms){
+  const s=ms/1000, m=Math.floor(s/60);
+  return m+"'"+(s-m*60).toFixed(2).padStart(5,'0');
+}
+
+// ============ 物理 ============
+function findSeg(z){ return segs[Math.floor(((z%trackLen)+trackLen)%trackLen/segLen)%segs.length]; }
+
+function update(dt){
+  const seg = findSeg(pos+camH*camDepth);
+  const spdK = speed/maxSpeed;
+
+  // 油门/刹车/氮气
+  const boost = (keys.ShiftLeft||keys.ShiftRight) && spdK>0.4;
+  const top = maxSpeed*(boost?1.45:1);
+  if(keys.ArrowUp||keys.KeyW) speed += (boost?9000:5200)*dt;
+  else if(keys.ArrowDown||keys.KeyS) speed -= 8000*dt;
+  else speed -= 2200*dt;
+  speed = Math.max(0, Math.min(speed, top));
+
+  // 转向
+  const steer = (keys.ArrowLeft||keys.KeyA?-1:0)+(keys.ArrowRight||keys.KeyD?1:0);
+  playerX += steer * dt * (2.2*spdK+0.4);
+  // 弯道离心
+  playerX -= dt * spdK * seg.curve * centrif;
+
+  // 冲出路面减速
+  const off = Math.abs(playerX)>1;
+  if(off && speed>maxSpeed*0.35) speed -= 9000*dt;
+
+  pos += speed*dt;
+  playerX = Math.max(-2.2, Math.min(2.2, playerX));
+
+  // 计圈
+  const finSeg = 2*segLen;
+  const prev = (pos - speed*dt) % trackLen, cur = pos % trackLen;
+  const crossedNow = (prev < finSeg && cur >= finSeg) || (cur < finSeg && prev > trackLen-segLen*20 && prev>cur);
+  if(crossedNow){
+    if(!crossed){ crossed=true; }
+    else {
+      lap++;
+      lastLap = performance.now()-lapStart;
+      if(!bestLap || lastLap<bestLap){ bestLap=lastLap; localStorage.setItem('kartBest',bestLap); }
+      lapStart = performance.now();
+      if(lap>=3){ finished=true; ended(); }
+    }
+  }
+
+  lapTime = performance.now()-lapStart;
+
+  // 对手车
+  for(const c of cars){
+    const s0 = findSeg(c.z), s1 = findSeg(c.z+speedOf(c)*dt*1);
+    c.z += speedOf(c)*dt;
+    c.x += (s0.curve*dt*0.15*speedOf(c)/maxSpeed);
+    c.x = Math.max(-0.9, Math.min(0.9, c.x));
+    const p=(c.z%trackLen), pf=(c.prev%trackLen);
+    if(pf>trackLen-2000 && p<pf) c.lap++;
+    c.prev=c.z;
+  }
+}
+function speedOf(c){ return maxSpeed*c.spd; }
+
+function ended(){
+  started=false;
+  const big=document.getElementById('big');
+  big.style.display='flex';
+  big.querySelector('h1').textContent='🏁 完成 3 圈！';
+  big.querySelector('p').textContent='最后单圈 '+fmt(lastLap)+' · 历史最佳 '+fmt(bestLap);
+  big.querySelector('p').nextElementSibling.textContent='点击重新开始';
+}
+
+// ============ 渲染（伪 3D 投影） ============
+function project(p, camX, camY, camZ){
+  p.camX = (p.x||0) - camX;
+  p.camY = (p.y||0) - camY;
+  p.camZ = (p.z||0) - camZ;
+  const scale = camDepth / (p.camZ||1e-6);
+  p.sx = Math.round(W/2 + scale*p.camX * W/2);
+  p.sy = Math.round(H/2 - scale*p.camY * H/2);
+  p.sw = Math.round(scale*roadW * W/2);
+  return p;
+}
+
+function draw(){
+  const base = findSeg(pos);
+  const basePct = (pos%segLen)/segLen;
+  const playerSeg = findSeg(pos+camH*camDepth);
+  let camY = camH;
+  let x=0, dx = -(base.curve*basePct);
+  let maxY = H;
+
+  ctx.fillStyle='#87ceeb';
+  ctx.fillRect(0,0,W,H);
+  // 远山与云
+  hills();
+
+  // 绘制路段（从近到远投影，遇遮挡则停）
+  let p1x=0,p1y=0,p1w=0,p2x=0,p2y=0,p2w=0;
+  x=0; dx=-(base.curve*basePct); maxY=H;
+  for(let n=0;n<drawDist;n++){
+    const seg = segs[(base.i+n)%segs.length];
+    seg.fog = fog(n/drawDist);
+    const z1 = (n===0? pos : segLen*n - (pos%segLen));
+    const z2 = z1+segLen;
+    p1x = x; p1y = H/2 + (camDepth/z1)*camH*H/2; p1w = (camDepth/z1)*roadW*W/2;
+    x += dx; dx += seg.curve;
+    p2x = x; p2y = H/2 + (camDepth/z2)*camH*H/2; p2w = (camDepth/z2)*roadW*W/2;
+    if(p2y < maxY && p2w>0){
+      seg.screen = {x1:W/2+p1x, y1:p1y, w1:p1w, x2:W/2+p2x, y2:p2y, w2:p2w};
+      drawSegment(seg);
+      maxY = p2y;
+    }
+  }
+
+  // 对手车
+  for(const c of cars) drawCar(c, base, pos);
+
+  // 玩家车
+  drawPlayer();
+
+  // 小地图
+  minimap();
+}
+
+function fog(f){ return 1-Math.pow(f,3); }
+
+function drawSegment(seg){
+  const s=seg.screen, dark = seg.color==='dark';
+  const grass = dark?'#2f9e44':'#37b24d';
+  const road  = dark?'#495057':'#545d66';
+  const rumble= dark?'#e03131':'#f8f9fa';
+  const y1=H-s.y1, y2=H-s.y2;
+
+  // 草地整条
+  ctx.fillStyle=grass;
+  ctx.fillRect(0, Math.min(y2,y1), W, Math.abs(y1-y2)+1);
+
+  // 路肩
+  const r1=s.w1/Math.max(6,0.18*s.w1+8), r2=s.w2/Math.max(6,0.18*s.w2+8);
+  poly(s.x1-s.w1-r1,y1, s.x1-s.w1,y1, s.x2-s.w2,y2, s.x2-s.w2-r2,y2, rumble);
+  poly(s.x1+s.w1+r1,y1, s.x1+s.w1,y1, s.x2+s.w2,y2, s.x2+s.w2+r2,y2, rumble);
+  // 路面
+  poly(s.x1-s.w1,y1, s.x1+s.w1,y1, s.x2+s.w2,y2, s.x2-s.w2,y2, road);
+  // 车道虚线
+  if(!dark){
+    const l1=s.w1*0.02, l2=s.w2*0.02;
+    poly(s.x1-l1,y1, s.x1+l1,y1, s.x2+l2,y2, s.x2-l2,y2, '#fff');
+  }
+  // 终点线
+  if(seg.finish){
+    ctx.save(); ctx.globalAlpha=0.9;
+    poly(s.x1-s.w1,y1, s.x1+s.w1,y1, s.x2+s.w2,y2, s.x2-s.w2,y2, '#fff');
+    ctx.restore();
+  }
+  // 雾
+  if(seg.fog<1){
+    ctx.globalAlpha=1-seg.fog;
+    ctx.fillStyle='#c9e7f5';
+    ctx.fillRect(0,Math.min(y1,y2)-1,W,Math.abs(y1-y2)+2);
+    ctx.globalAlpha=1;
+  }
+}
+function poly(x1,y1,x2,y2,x3,y3,x4,y4,color){
+  ctx.fillStyle=color; ctx.beginPath();
+  ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4);
+  ctx.closePath(); ctx.fill();
+}
+
+function drawCar(c, base, camPos){
+  const rel = ((c.z - camPos)%trackLen+trackLen)%trackLen;
+  if(rel>drawDist*segLen*0.8 || rel<camH*camDepth) return;
+  const scale = camDepth/rel;
+  const seg = findSeg(c.z);
+  const curveOffset = seg.curve * (rel/segLen);
+  const sx = W/2 + scale*((c.x - curveOffset*0.5)*roadW + (c.x*roadW))*W/2*0.9;
+  const sy = H/2 + scale*camH*H/2;
+  const w = scale*roadW*W/2*0.28;
+  if(w<3) return;
+  ctx.fillStyle=c.color;
+  ctx.fillRect(sx-w/2, sy-w*0.9, w, w*0.9);
+  ctx.fillStyle='#212529';
+  ctx.fillRect(sx-w/2-w*0.12, sy-w*0.35, w*1.24, w*0.28); // 车轴
+  ctx.fillStyle='#fff8';
+  ctx.fillRect(sx-w*0.3, sy-w*0.85, w*0.6, w*0.25);       // 头盔
+}
+
+function drawPlayer(){
+  const bounce = Math.sin(performance.now()/60)*(speed/maxSpeed)*3;
+  const w=64, h=40, cx=W/2- w/2, cy=H-h-26+bounce;
+  ctx.save(); ctx.translate(cx,cy);
+  // 阴影
+  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath();
+  ctx.ellipse(w/2,h*0.95,w*0.5,6,0,0,7); ctx.fill();
+  // 车身
+  ctx.fillStyle='#1c7ed6'; roundRect(8,6,w-16,h-14,8);
+  ctx.fillStyle='#1864ab'; roundRect(2,14,w-4,h-26,6);
+  // 轮子
+  ctx.fillStyle='#212529';
+  ctx.fillRect(-4,h*0.4,14,h*0.5); ctx.fillRect(w-10,h*0.4,14,h*0.5);
+  // 尾翼
+  ctx.fillStyle='#e8590c'; ctx.fillRect(10,-2,w-20,7);
+  // 头盔
+  ctx.fillStyle='#ffd43b'; ctx.beginPath();
+  ctx.arc(w/2,10,9,0,7); ctx.fill();
+  ctx.fillStyle='#333'; ctx.fillRect(w/2+2,7,6,4);
+  ctx.restore();
+}
+function roundRect(x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.fill();
+}
+
+function hills(){
+  // 远景山
+  ctx.fillStyle='#a3c4d8';
+  ctx.beginPath(); ctx.moveTo(0,H*0.52);
+  for(let i=0;i<=10;i++){
+    const px=i/10*W, py=H*0.52 - Math.abs(Math.sin(i*2.3+playerX*0.01))*H*0.13;
+    ctx.lineTo(px,py);
+  }
+  ctx.lineTo(W,H*0.52); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#fff';
+  for(let i=0;i<4;i++){
+    const cx=(i*260+40+playerX*2)%(W+200)-100, cy=H*0.14+ (i%2)*40;
+    ctx.beginPath(); ctx.ellipse(cx,cy,50,16,0,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx+30,cy-8,40,14,0,0,7); ctx.fill();
+  }
+}
+
+function minimap(){
+  const mx=16,my=16,r=44;
+  ctx.save(); ctx.globalAlpha=0.85;
+  ctx.fillStyle='rgba(10,16,40,.7)';
+  ctx.beginPath(); ctx.arc(mx+r,my+r,r+8,0,7); ctx.fill();
+  const total=segs.length, TAU=Math.PI*2;
+  // 赛道轨迹
+  ctx.strokeStyle='#8ef'; ctx.lineWidth=3; ctx.beginPath();
+  for(let i=0;i<total;i++){
+    const a=i/total*TAU - Math.PI/2;
+    const rr = r*(0.62+Math.sin(i*0.06)*0.3+segs[i].curve*0.03);
+    const px=mx+r+Math.cos(a)*rr, py=my+r+Math.sin(a)*rr;
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+  }
+  ctx.closePath(); ctx.stroke();
+  // 玩家
+  const idx=(pos/trackLen)*TAU-Math.PI/2;
+  ctx.fillStyle='#ffd43b'; ctx.beginPath();
+  ctx.arc(mx+r+Math.cos(idx)*r*0.7, my+r+Math.sin(idx)*r*0.7,4,0,7); ctx.fill();
+  ctx.restore();
+}
+
+// ============ HUD ============
+function hud(){
+  document.getElementById('spd').textContent = Math.round(speed/maxSpeed*180);
+  document.getElementById('lap').textContent = Math.min(lap+1,3);
+  document.getElementById('time').textContent = fmt(lapTime);
+  // 名次：按累计里程
+  const my = lap*trackLen+pos;
+  let rank=1;
+  for(const c of cars){ const cl=(c.lap||0)*trackLen+(c.z%trackLen); if(cl>my) rank++; }
+  document.getElementById('pos').textContent = rank+'/'+(cars.length+1);
+}
+
+// ============ 主循环 ============
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(started){ update(dt); hud(); }
+  draw();
+  requestAnimationFrame(loop);
+}
+buildTrack();
+hud();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
