@@ -14,7 +14,7 @@ const path = require('path');
   const url = 'file:///' + path.join(__dirname, '..', 'snake-game', 'index.html').replace(/\\/g, '/');
   await page.goto(url);
 
-  const S = () => page.evaluate(() => window.__snake__.state);
+  const S = () => page.evaluate(() => window.__snake__.state());
   const call = (fn, arg) => page.evaluate(([f, a]) => window.__snake__[f](a), [fn, arg]);
   const step = () => page.evaluate(() => window.__snake__.stepOnce());
 
@@ -47,13 +47,26 @@ const path = require('path');
   T('吃到食物后分数 +1', st.score === 1, 'score=' + st.score);
   T('吃到食物后蛇头落在食物位置', st.snake[0].x === 8 && st.snake[0].y === 5);
 
-  console.log('— 单元级：撞墙 —');
+  console.log('— 单元级：撞墙消耗一条命并回出生点 —');
+  await call('reset');                       // lives=3（重置满命）
   await call('setSnake', [{ x: 19, y: 5 }, { x: 18, y: 5 }]);
   await call('setDir', { x: 1, y: 0 });
   await call('setFood', { x: 0, y: 0 }); // 食物放别处
   await step(); // 撞 x=20 的墙
   st = await S();
-  T('蛇头到右边界再走一步触发游戏结束', st.gameOver === true, 'gameOver=' + st.gameOver);
+  T('第一次撞墙只扣一条命（lives 3→2）且游戏不结束', st.gameOver === false && st.lives === 2,
+    'lives=' + st.lives + ' gameOver=' + st.gameOver);
+  T('扣命后蛇回到出生点(4,10)并朝右', st.snake[0].x === 4 && st.snake[0].y === 10 && st.dir.x === 1,
+    'head=' + st.snake[0].x + ',' + st.snake[0].y);
+
+  console.log('— 单元级：命用完撞墙才结束 —');
+  await call('setLives', 1);
+  await call('setSnake', [{ x: 19, y: 5 }, { x: 18, y: 5 }]);
+  await call('setDir', { x: 1, y: 0 });
+  await call('setFood', { x: 0, y: 0 }); // 食物放别处
+  await step(); // 撞 x=20 的墙，命 1→0
+  st = await S();
+  T('命用完撞墙触发游戏结束', st.gameOver === true, 'gameOver=' + st.gameOver);
 
   console.log('— 单元级：禁止 180° 掉头 —');
   await fresh();
@@ -152,7 +165,8 @@ const path = require('path');
   await call('setFood', { x: 6, y: 5 }); // 正前方，先吃一份得分
   await step(); // 吃到 → score=1
 
-  // 再转向下，一路到 y=20 撞墙判负
+  // 只剩 1 条命，再转向下，一路到 y=20 撞墙（命用完）判负
+  await call('setLives', 1);
   await call('setDir', { x: 0, y: 1 });
   await page.evaluate(() => { window.__snake__.setFood({ x: 0, y: 0 }); });
   for (let i = 0; i < 20; i++) await step();
