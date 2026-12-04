@@ -14,16 +14,29 @@
 const VALID_STATUSES = new Set(['pending', 'running', 'done', 'failed']);
 
 /**
+ * 超时错误：Job 运行时长超过 timeoutMs 时，用该错误作为 lastError，
+ * 便于外部通过 error.message 是否含 "timed out" 识别超时失败。
+ */
+class JobTimeoutError extends Error {
+  constructor(timeoutMs) {
+    super(`timed out after ${timeoutMs}ms`);
+    this.name = 'JobTimeoutError';
+  }
+}
+
+/**
  * 任务单元
  */
 class Job {
   /**
-   * @param {object} options           构造参数
-   * @param {string} options.id        任务唯一标识
-   * @param {string} options.type      任务类型（如 'email'、'report'）
-   * @param {*}      options.payload   任务载荷，原样传给 handler
+   * @param {object} options             构造参数
+   * @param {string} options.id          任务唯一标识
+   * @param {string} options.type        任务类型（如 'email'、'report'）
+   * @param {*}      options.payload     任务载荷，原样传给 handler
+   * @param {number} [options.timeoutMs] 单次执行超时（ms），超过按失败处理；
+   *                                     缺省或 <= 0 表示不限制
    */
-  constructor({ id, type, payload }) {
+  constructor({ id, type, payload, timeoutMs }) {
     if (!id) {
       throw new Error('Job: id 不能为空');
     }
@@ -34,6 +47,8 @@ class Job {
     this.status = 'pending';
     /** 已消耗的重试次数（每次失败 +1） */
     this.retries = 0;
+    /** 单次执行超时（ms），缺省/<=0 表示不限制 */
+    this.timeoutMs = Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 0;
     /** 创建时间戳（ms） */
     this.createdAt = Date.now();
     /** 最近一次失败的错误对象（成功后清空） */
@@ -56,6 +71,8 @@ class Job {
   /**
    * 执行任务。同步或异步 handler 均可；异常被捕获，
    * 失败时 retries 自增并将状态置为 failed，不会向外抛出。
+   * 若构造时指定了 timeoutMs 且执行时长超过它，同样按失败处理：
+   * retries 照算、状态进 failed、lastError 为 JobTimeoutError（message 含 "timed out"）。
    *
    * @param {(job: Job) => Promise<void>|void} fn 业务 handler
    * @returns {Promise<{ok: boolean, error?: Error}>} 执行结果
@@ -68,7 +85,22 @@ class Job {
     this.status = 'running';
     this.lastError = null;
     try {
-      await fn(this);
+      // 构造一个「仅在超时时 reject」的 Promise，与 handler 结果做 race。
+      let timeoutId = null;
+      const timedOut = new Promise((_, reject) => {
+        if (this.timeoutMs > 0) {
+          timeoutId = setTimeout(() => {
+            reject(new JobTimeoutError(this.timeoutMs));
+          }, this.timeoutMs);
+        }
+      });
+      try {
+        await Promise.race([Promise.resolve().then(() => fn(this)), timedOut]);
+      } finally {
+        if (timeoutId !== null) {
+          clearTimeout(timeoutId);
+        }
+      }
       this.status = 'done';
       return { ok: true };
     } catch (error) {

@@ -31,6 +31,40 @@ test("div: 正常相除", () => {
   assert.equal(div(10, 2), 5);
 });
 
-test("div: 除零抛 Error", () => {
-  assert.throws(() => div(10, 0), Error);
+test("div: 除零抛 TypeError 且错误码为 INVALID_ARGUMENT_VALUE", () => {
+  assert.throws(
+    () => div(10, 0),
+    (err) =>
+      err instanceof TypeError && err.message.startsWith("INVALID_ARGUMENT_VALUE")
+  );
+});
+
+test("add: 非数值入参抛 TypeError 且错误码为 INVALID_ARGUMENT_TYPE", () => {
+  assert.throws(
+    () => add("1", 2),
+    (err) =>
+      err instanceof TypeError && err.message.startsWith("INVALID_ARGUMENT_TYPE")
+  );
+  assert.throws(() => add(1, null), TypeError);
+});
+
+test("add: NaN/Infinity 视为非法数值", () => {
+  assert.throws(() => add(NaN, 1), TypeError);
+  assert.throws(() => add(1, Infinity), TypeError);
+});
+
+test("sub: 非数值入参抛 TypeError", () => {
+  assert.throws(() => sub("a", 1), TypeError);
+});
+
+test("mul: 非数值入参抛 TypeError", () => {
+  assert.throws(() => mul(true, 2), TypeError);
+});
+
+test("div: 非数值入参抛 TypeError", () => {
+  assert.throws(() => div("10", 2), TypeError);
+});
+
+test("div: 除数 NaN 抛 TypeError", () => {
+  assert.throws(() => div(10, NaN), TypeError);
 });

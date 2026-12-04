@@ -35,7 +35,12 @@ function addTask(board, column, text) {
   }));
   const newTarget = newColumns.find((col) => col.name === column);
   newTarget.tasks.push({ text: trimmed, done: false, line: 0 });
-  return { columns: newColumns };
+  const result = { columns: newColumns };
+  // 透传原始 frontmatter（若存在），供序列化原样回写
+  if (board.frontmatter !== undefined) {
+    result.frontmatter = board.frontmatter;
+  }
+  return result;
 }
 
 /**
@@ -65,7 +70,12 @@ function moveTask(board, text, toColumn) {
   }));
   const newDest = newColumns.find((col) => col.name === toColumn);
   newDest.tasks.push({ ...task });
-  return { columns: newColumns };
+  const result = { columns: newColumns };
+  // 透传原始 frontmatter（若存在），供序列化原样回写
+  if (board.frontmatter !== undefined) {
+    result.frontmatter = board.frontmatter;
+  }
+  return result;
 }
 
 /**
@@ -84,7 +94,12 @@ function toggleTask(board, text) {
     name: col.name,
     tasks: col.tasks.map((t) => (t.text === text ? { ...t, done: !t.done } : { ...t })),
   }));
-  return { columns: newColumns };
+  const result = { columns: newColumns };
+  // 透传原始 frontmatter（若存在），供序列化原样回写
+  if (board.frontmatter !== undefined) {
+    result.frontmatter = board.frontmatter;
+  }
+  return result;
 }
 
 /**
@@ -95,6 +110,11 @@ function toggleTask(board, text) {
  */
 function renderBoard(board) {
   const parts = [];
+  // 若 board 携带原始 frontmatter，原样回写置于文档顶部，再接空行分隔
+  if (board.frontmatter !== undefined && board.frontmatter !== '') {
+    parts.push(board.frontmatter);
+    parts.push('');
+  }
   for (const col of board.columns) {
     parts.push(`## ${col.name}`);
     parts.push('');

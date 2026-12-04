@@ -6,7 +6,7 @@
 
 ## 🐍 贪吃蛇小游戏（`snake-game/`）
 
-工作区内的一个可直接在前端试玩的贪吃蛇小游戏，全部代码封装在单文件 `snake-game/index.html` 中（内嵌 CSS + JS，零依赖、零构建，纯原生 Canvas 渲染）。
+工作区内的一个可直接在前端试玩的贪吃蛇小游戏，已拆分为 `snake-game/index.html`（页面结构）+ `game.js`（游戏逻辑）+ `style.css`（样式）三个文件，零依赖、零构建，纯原生 Canvas 渲染；另附 `verify-lb.mjs` 用于本地校验 `window.__snake__` 测试钩子的行为。
 
 ### 玩法
 - 控制小蛇吃掉红色食物，每吃一个得 1 分、蛇身变长；
@@ -59,6 +59,49 @@ npm run test:snake
 
 ---
 
+## 🏎️ 跑跑卡丁车（`kart-game/`）
+
+单文件 3D 街机赛车小玩具，全部代码与样式内嵌在 `kart-game/index.html` 中，纯原生 Canvas 渲染，零依赖、零构建。
+
+- 俯视 3D 视角的赛道与车辆渲染，支持键盘操控；
+- HUD 显示当前成绩，最佳成绩通过 `localStorage` 持久保存；
+- 直接用浏览器打开 `index.html` 即可游玩，无需启动服务。
+
+---
+
+## 📊 数据看板（`dashboard/`）
+
+零依赖数据看板工程，仅用 Node 内置模块（`node:http`），无需 `npm install`：
+
+```bash
+node dashboard/server.mjs            # 默认端口 8080
+node dashboard/server.mjs --port 9090
+```
+
+| 资源 | 地址 |
+| --- | --- |
+| 前端页面 | `http://127.0.0.1:8080/` |
+| 统计接口 | `/api/stats` |
+| 概览接口 | `/api/summary` |
+| 原始数据 | `/api/data` |
+
+缓存层位于 `cache.mjs`：默认 `REDIS_BACKEND=memory`（内存仿真后端，零依赖），可切换 Redis；`/api/data` TTL 600s（±10% 抖动）、`/api/stats` 300s、`/api/summary` 由 stats 派生，key 含数据版本号并在写回前做版本校验。
+
+> ⚠️ 看板当前数据源为**内置演示数据集**（`server.mjs` 顶部 `DEMO_DATA`，覆盖 2025-12-01 ~ 2025-12-14，仅 `访问量` / `转化` 两个维度），用于演示接口与图表能力，**并非真实业务数据**；接入真实数据时替换 `DEMO_DATA` 即可，接口结构无需变动。
+
+---
+
+## 📦 系统备用预测交付包（`reserve_knn5_backend_20261202/`）
+
+独立 Python 后端交接包（版本日期 2026-12-02），交付算法 `knn_load_k5`（五相似日系统备用预测），**不含 HTTP 服务、数据库或仿真引擎**。
+
+- 依赖：Python ≥ 3.10，核心仅需 NumPy；
+- 入口：`program/knn5_reserve.py`，输出 `reserve_up_24` / `reserve_down_24` 各 24 点及 5 个近邻明细；
+- 随包提供 `API_CONTRACT.txt`、`ALGORITHM.txt`、真实样例（`examples/`）、pytest 用例与 `scripts/verify_delivery.py` 交付核验；
+- 口径提示：输出保留原始数值口径，**不自动设为 MW、不截断负值**，写入仿真备用需求约束前需业务方确认字段映射；回归核验不等于市场仿真效果验收。
+
+---
+
 ## 🗂️ 工作区布局（多独立工程共仓）
 
 本工作区为**多个互不相关的工程与数据混居**，已按边界归类，单 git 仓统一管理（`.gitignore` 排除大数据与产物）：
@@ -68,16 +111,23 @@ hebaoCoder/
 ├── src/                  # calc-tool 前端工程（纯 ESM）
 │   ├── calc/fib/isPalindrome/stringStats.mjs   # 核心算法工具函数
 │   └── products/         # 玩具子模块：kanban / queue / shop
-├── test/                 # calc-tool 单元测试（node --test）
-├── snake-game/           # 贪吃蛇（单文件 HTML，独立玩具）
+├── test/                 # calc-tool 单元测试（node --test，含 dashboard 缓存/服务用例）
+├── snake-game/           # 贪吃蛇（index.html + game.js + style.css）
+├── kart-game/            # 跑跑卡丁车 3D 街机版（单文件 Canvas 玩具）
 ├── pelican-bike/         # 骑车鹈鹕 SVG 渲染（独立玩具）
 ├── md-notes/             # Markdown 笔记前端应用（独立玩具）
 ├── test-e2e/             # Playwright 端到端测试（覆盖 snake/pelican）
+├── dashboard/            # 零依赖数据看板（node:http 服务 + 缓存层 + 内置演示数据集）
 ├── backend_handoff/      # 电力市场报价场景生成推理包（独立 Python 工程）
+├── reserve_knn5_backend_20261202/  # 五相似日系统备用预测交付包（独立 Python 工程）
 ├── input_data_20261111_root/  # 模型输入数据（zip 解压副本，不入库）
 ├── input_data_20261111(1).zip # 数据压缩包（同上，二选一保留，未删）
+├── pelican-night-ride-v{2,3}.py / .svg  # 骑车鹈鹕分代生成脚本与成图（散落根目录）
 ├── archive/              # 历史产物归档：artifacts / audit_reports / survey 快照
+├── HEBAO.md              # 工作区基线约定（工程边界 / 最小改动 / 测试口径）
 └── .hebao/               # hebao 工具运行时元数据与配置
 ```
 
-> **工程边界说明**：`src/` 与 `test/` 同属 calc-tool 工程（`package.json` name=calc-tool）；`snake-game`、`pelican-bike`、`md-notes`、`test-e2e` 为纯前端玩具组（相互独立但 e2e 引用页面，故未拆开）；`backend_handoff` 为独立 Python 推理包，与前端零依赖。`input_data` 两份（zip 73MB + 解压 281MB）为同一数据互为副本，当前按约定保留未删。
+> **工程边界说明**：`src/` 与 `test/` 同属 calc-tool 工程（`package.json` name=calc-tool）；`snake-game`、`kart-game`、`pelican-bike`、`md-notes`、`test-e2e` 为纯前端玩具组（相互独立但 e2e 引用页面，故未拆开）；`dashboard` 为零依赖 Node 服务，仅依赖 Node 内置模块，与前端玩具无交叉；`backend_handoff` 与 `reserve_knn5_backend_20261202` 为两个互不依赖的独立 Python 交付包，与前端零依赖。`input_data` 两份（zip 73MB + 解压 281MB）为同一数据互为副本，当前按约定保留未删；`reserve_knn5_backend_20261202` 同样存在 zip 与目录双份，且目录内多套一层同名目录。
+
+> **版本控制现状**：`dashboard/`、`kart-game/`、`reserve_knn5_backend_20261202/`、`HEBAO.md`、根目录 pelican 分代文件及各 `test/*.test.mjs` 目前仍处于未跟踪状态，尚未纳入提交；`.hebao/` 下另有一批 `tmp-*` 临时产物待清理。

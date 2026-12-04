@@ -21,6 +21,7 @@
  * @typedef {Object} CartState
  * @property {CartItem[]} items      商品条目列表
  * @property {string|null} coupon    已施加的优惠券码（未使用为 null）
+ * @property {object|null} discount  满减折扣配置 { threshold, amount }（未使用为 null）
  */
 
 /**
@@ -28,7 +29,7 @@
  * @returns {CartState} 空的购物车状态
  */
 function createCart() {
-  return { items: [], coupon: null };
+  return { items: [], coupon: null, discount: null };
 }
 
 /**
@@ -40,6 +41,7 @@ function cloneCart(cart) {
   return {
     items: cart.items.map((item) => ({ ...item })),
     coupon: cart.coupon,
+    discount: cart.discount ? { ...cart.discount } : null,
   };
 }
 
@@ -136,4 +138,41 @@ function applyCoupon(cart, coupon) {
   return { cart: next, paid, saved };
 }
 
-export { createCart, addItem, removeItem, totalPrice, applyCoupon };
+const INVALID_ARGUMENT_TYPE = 'INVALID_ARGUMENT_TYPE';
+
+/**
+ * 校验入参为有限非负数值，否则抛带错误码的 TypeError（沿用 calc.mjs 风格）。
+ * @param {*}      value  待校验值
+ * @param {string} fnName 调用函数名（用于错误信息）
+ * @param {string} field  参数字段名（用于错误信息）
+ */
+function assertNonNegNumber(value, fnName, field) {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    throw new TypeError(
+      `${INVALID_ARGUMENT_TYPE}: ${fnName} expects finite non-negative number for ${field}, got ${JSON.stringify(value)}`
+    );
+  }
+}
+
+/**
+ * 为购物车设置满减折扣：小计满 threshold 元减 amount 元。
+ * 入参校验沿用 calc.mjs 的 INVALID_ARGUMENT_TYPE + TypeError 风格。
+ * 纯函数/不可变风格：返回携带新折扣配置的购物车副本，不修改原对象。
+ *
+ * 注意（行为约定）：本函数只负责设置折扣配置，不判断是否达到门槛；
+ * 是否可减免由结算逻辑（checkout）依据购物车小计决定。
+ *
+ * @param {CartState} cart      当前购物车
+ * @param {number}    threshold 满减门槛（金额，≥ 0 的有限数字）
+ * @param {number}    amount    减免金额（≥ 0 的有限数字）
+ * @returns {CartState} 设置了满减折扣后的新购物车
+ */
+function setDiscount(cart, threshold, amount) {
+  assertNonNegNumber(threshold, 'setDiscount', 'threshold');
+  assertNonNegNumber(amount, 'setDiscount', 'amount');
+  const next = cloneCart(cart);
+  next.discount = { threshold, amount };
+  return next;
+}
+
+export { createCart, addItem, removeItem, totalPrice, applyCoupon, setDiscount };

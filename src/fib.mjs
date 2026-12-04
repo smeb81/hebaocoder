@@ -5,8 +5,18 @@ const memo = new Map([
   [1, 1],
 ]);
 
+const CODE_TYPE = "INVALID_ARGUMENT_TYPE";
+const CODE_VALUE = "INVALID_ARGUMENT_VALUE";
+
 export function fibonacci(n) {
-  if (!Number.isInteger(n) || n < 0) throw new RangeError('n must be a non-negative integer');
+  if (typeof n !== "number" || !Number.isInteger(n)) {
+    throw new TypeError(
+      `${CODE_TYPE}: fibonacci expects a non-negative integer, got ${JSON.stringify(n)}`
+    );
+  }
+  if (n < 0) {
+    throw new TypeError(`${CODE_VALUE}: fibonacci n must be >= 0, got ${n}`);
+  }
   if (memo.has(n)) return memo.get(n);
   const value = fibonacci(n - 1) + fibonacci(n - 2);
   memo.set(n, value);

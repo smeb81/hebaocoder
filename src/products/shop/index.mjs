@@ -1,5 +1,6 @@
 // 目录入口
 import * as d from "./data.mjs";
+import { totalPrice } from "./cart.mjs";
 export const catalog = [
 d.item1,
 d.item2,
@@ -82,3 +83,23 @@ d.item78,
 d.item79,
 d.item80,
 ];
+/**
+ * 结算购物车：计算最终应付金额。
+ * 若设置了满减折扣（discount，见 cart.setDiscount）且小计达到门槛，
+ * 则减免相应金额；未达门槛不减。应付金额最低为 0，不取负。
+ * 此处的满减折扣与优惠券（coupon）相互独立，本函数仅处理满减。
+ *
+ * @param {object} cart 购物车状态（含 items / discount）
+ * @returns {{final: number, subtotal: number, saved: number}} 结算结果
+ */
+export function checkout(cart) {
+  const subtotal = totalPrice(cart);
+  let saved = 0;
+  const discount = cart.discount;
+  if (discount && subtotal >= discount.threshold) {
+    saved = discount.amount;
+  }
+  // 减免金额不超过小计，避免应付金额出现负数
+  const final = Math.max(0, subtotal - saved);
+  return { final, subtotal, saved };
+}

@@ -31,6 +31,47 @@ async function handler(job) {
   };
 }
 
+/** 示例：正常完成 + handler 死等触发超时（两条独立路径） */
+async function mainTimeoutDemo() {
+  console.log('\n========== 超时能力示例 ==========');
+
+  // 1) 正常完成：handler 很快就结束，不触发超时
+  const okQueue = new TaskQueue({ maxRetries: 2 });
+  okQueue.enqueue(
+    new Job({
+      id: 'fast-ok',
+      type: 'normal',
+      payload: { n: 941 },
+      timeoutMs: 1000, // 超时上限 1s
+    }),
+  );
+  await okQueue.process(async () => {
+    await sleep(10);
+  });
+  console.log('\n[正常完成示例] status=', okQueue.toJSON()[0].status);
+  console.log(okQueue.stats());
+
+  // 2) handler 死等触发超时：运行超过 300ms 即失败（不重试，便于观察）
+  const slowQueue = new TaskQueue({ maxRetries: 0 });
+  slowQueue.enqueue(
+    new Job({
+      id: 'stuck-timeout',
+      type: 'stuck',
+      payload: { n: 233 },
+      timeoutMs: 300, // 超时上限 300ms
+    }),
+  );
+  await slowQueue.process(async (job) => {
+    // 死等 5s，远超 300ms，必然触发超时
+    await sleep(5000);
+    job.payload.done = true;
+  });
+  console.log('\n[超时失败示例] status=', slowQueue.toJSON()[0].status);
+  console.log(slowQueue.stats());
+  const stuck = slowQueue.toJSON()[0];
+  console.log(`超时 Job: retries=${stuck.retries}, error=${stuck.error}`);
+}
+
 /** 主入口 */
 async function main() {
   const queue = new TaskQueue({ maxRetries: 2 });
@@ -67,7 +108,12 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+async function runAll() {
+  await main();
+  await mainTimeoutDemo();
+}
+
+runAll().catch((error) => {
   console.error('demo 运行失败:', error);
   process.exit(1);
 });

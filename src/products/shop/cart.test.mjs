@@ -7,7 +7,8 @@
  * @module cart.test
  */
 
-import { createCart, addItem, removeItem, totalPrice, applyCoupon } from './cart.mjs';
+import { createCart, addItem, removeItem, totalPrice, applyCoupon, setDiscount } from './cart.mjs';
+import { checkout } from './index.mjs';
 // 注意：本测试依赖 ./cart.mjs 的相对路径，若移动此文件需同步改 import。
 
 /* ===== tiny assert 自实现 ===== */
@@ -41,6 +42,21 @@ function assertEqual(actual, expected, message) {
     Object.is(actual, expected) ||
     JSON.stringify(actual) === JSON.stringify(expected);
   assert(same, `${message}（实际=${JSON.stringify(actual)}，期望=${JSON.stringify(expected)}）`);
+}
+
+/**
+ * 断言调用函数时抛出异常（用于校验非法入参）。
+ * @param {Function} fn 应抛异常的调用
+ * @param {string}   message 失败时的描述信息
+ */
+function assertThrow(fn, message) {
+  let threw = false;
+  try {
+    fn();
+  } catch (err) {
+    threw = true;
+  }
+  assert(threw, message);
 }
 
 /* ===== 测试分组 ===== */
@@ -103,6 +119,38 @@ test('applyCoupon 边界用例：优惠金额大于总价时不取负数', () =>
   const result = applyCoupon(cart, { code: 'BIG', amount: 100 });
   assertEqual(result.paid, 0, '应付金额应被钳制为 0，而非负数');
   assertEqual(result.saved, 10, '实际节省不能超过总价');
+});
+
+/* ---- setDiscount + checkout（满减折扣） ---- */
+test('满减折扣：未达门槛不减', () => {
+  let cart = addItem(createCart(), { id: 'a', name: '苹果', price: 10, qty: 2 });
+  // 小计 20，门槛 100，未达
+  cart = setDiscount(cart, 100, 30);
+  assertEqual(cart.discount, { threshold: 100, amount: 30 }, '应记录折扣配置');
+  const result = checkout(cart);
+  assertEqual(result.subtotal, 20, '小计应为 20');
+  assertEqual(result.saved, 0, '未达门槛不该减免');
+  assertEqual(result.final, 20, '应收应等于小计');
+});
+
+test('满减折扣：恰好达门槛时正常减免', () => {
+  let cart = addItem(createCart(), { id: 'a', name: '苹果', price: 30, qty: 4 });
+  // 小计 120，门槛 120，恰好达标
+  cart = setDiscount(cart, 120, 20);
+  const result = checkout(cart);
+  assertEqual(result.subtotal, 120, '小计应为 120');
+  assertEqual(result.saved, 20, '恰好达门槛应减免 20');
+  assertEqual(result.final, 100, '应收应为 120 - 20 = 100');
+});
+
+test('满减折扣：参数非法时抛 TypeError', () => {
+  const cart = addItem(createCart(), { id: 'a', name: '苹果', price: 10, qty: 1 });
+  // 门槛为负数 → 非法
+  assertThrow(() => setDiscount(cart, -1, 5), 'threshold 为负应抛 TypeError');
+  // 减免额为非数字 → 非法
+  assertThrow(() => setDiscount(cart, 100, '5'), 'amount 为非数字应抛 TypeError');
+  // 门槛为 Infinity → 非法
+  assertThrow(() => setDiscount(cart, Infinity, 5), 'threshold 为 Infinity 应抛 TypeError');
 });
 
 /* ===== 执行所有测试 ===== */

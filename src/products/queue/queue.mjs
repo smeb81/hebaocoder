@@ -13,6 +13,9 @@
  *     其余 Job 全部处于 pending，在 FIFO 中等待。
  *  4. 单个 Job 失败时，若其 retries < maxRetries（默认 2），则将其重新
  *     push 回队尾等待下一轮调度（自动重试）；否则保持 failed 状态出队。
+ *     超时失败（Job 设置了 timeoutMs 且执行超过时长）与普通失败走同一套
+ *     重试策略：retries 照算、超限后终态为 failed，lastError.message 含
+ *     "timed out"，便于上游区分超时与业务异常。
  *  5. process() 返回的 Promise 在所有 Job 都到达 done 或 failed 终态后
  *     resolve；任一工人抛出的同步异常都会被捕获并记为对应 Job 的 failed，
  *     不会传播到其他工人或卡死队列。
